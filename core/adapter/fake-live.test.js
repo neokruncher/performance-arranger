@@ -560,10 +560,17 @@ test('FakeLive witnessSlotStop stamps the beat a queued stop was performed at', 
   // A witness whose slot never stops times out with the bridge's error code.
   await fake.fireSlot('ARR-Witness', 0, { quantization: 'bar' });
   await fake.advanceBeats(4);
-  await assert.rejects(
-    fake.witnessSlotStop('ARR-Witness', 0, { timeoutMs: 20 }),
-    (error) => error instanceof AdapterError && error.code === 'slot.stop_witness_timeout',
-  );
+  // The witness's own timer is unref'd, so nothing else keeps the event loop
+  // alive while this waits; without a held timer Node 22 ends the test file.
+  const hold = setTimeout(() => {}, 2_000);
+  try {
+    await assert.rejects(
+      fake.witnessSlotStop('ARR-Witness', 0, { timeoutMs: 20 }),
+      (error) => error instanceof AdapterError && error.code === 'slot.stop_witness_timeout',
+    );
+  } finally {
+    clearTimeout(hold);
+  }
   await assert.rejects(fake.witnessSlotStop('ARR-Missing', 0), AdapterError);
 });
 
