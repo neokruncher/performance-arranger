@@ -30,6 +30,22 @@ jobs:
             exit 1
           fi
 
+  linux:
+    name: Lint and unit tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - run: npm ci
+      - run: npm run check:public
+      - run: npm run lint
+      - run: npm test
+
   test:
     name: Lint, unit and browser tests
     runs-on: macos-latest
