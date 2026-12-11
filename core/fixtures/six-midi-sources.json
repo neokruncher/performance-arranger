@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "name": "Six MIDI Sources",
+  "songs": [
+    {
+      "id": "first-four",
+      "name": "First Four",
+      "bpm": 120,
+      "timeSig": {
+        "num": 4,
+        "den": 4
+      },
+      "captureMetronome": "allRecords",
+      "sources": [
+        {
+          "alias": "Keys",
+          "type": "midi",
+          "sourceBankId": "source-midi-1",
+          "loops": [
+            "Keys A"
+          ]
+        },
+        {
+          "alias": "Bass",
+          "type": "midi",
+          "sourceBankId": "source-midi-2",
+          "loops": [
+            "Bass A"
+          ]
+        },
+        {
+          "alias": "Pad",
+          "type": "midi",
+          "sourceBankId": "source-midi-3",
+          "loops": [
+            "Pad A"
+          ]
+        },
+        {
+          "alias": "Lead",
+          "type": "midi",
+          "sourceBankId": "source-midi-4",
+          "loops": [
+            "Lead A"
+          ]
+        }
+      ],
+      "assets": [],
+      "parts": [
+        {
+          "id": "capture",
+          "name": "Capture",
+          "bars": 5,
+          "actions": [
+            {
+              "id": "record-1",
+              "type": "recordLoop",
+              "bar": 1,
+              "durationBars": 1,
+              "source": "Keys",
+              "loop": "Keys A"
+            },
+            {
+              "id": "record-2",
+              "type": "recordLoop",
+              "bar": 2,
+              "durationBars": 1,
+              "source": "Bass",
+              "loop": "Bass A"
+            },
+            {
+              "id": "record-3",
+              "type": "recordLoop",
+              "bar": 3,
+              "durationBars": 1,
+              "source": "Pad",
+              "loop": "Pad A"
+            },
+            {
+              "id": "record-4",
+              "type": "recordLoop",
+              "bar": 4,
+              "durationBars": 1,
+              "source": "Lead",
+              "loop": "Lead A"
+            }
+          ]
+        }
+      ],
+      "arrangement": [
+        "capture"
+      ],
+      "transition": {
+        "mode": "wait"
+      }
+    },
+    {
+      "id": "last-four",
+      "name": "Last Four",
+      "bpm": 120,
+      "timeSig": {
+        "num": 4,
+        "den": 4
+      },
+      "captureMetronome": "allRecords",
+      "sources": [
+        {
+          "alias": "Pluck",
+          "type": "midi",
+          "sourceBankId": "source-midi-3",
+          "loops": [
+            "Pluck A"
+          ]
+        },
+        {
+          "alias": "Organ",
+          "type": "midi",
+          "sourceBankId": "source-midi-4",
+          "loops": [
+            "Organ A"
+          ]
+        },
+        {
+          "alias": "Strings",
+          "type": "midi",
+          "sourceBankId": "source-midi-5",
+          "loops": [
+            "Strings A"
+          ]
+        },
+        {
+          "alias": "Brass",
+          "type": "midi",
+          "sourceBankId": "source-midi-6",
+          "loops": [
+            "Brass A"
+          ]
+        }
+      ],
+      "assets": [],
+      "parts": [
+        {
+          "id": "capture",
+          "name": "Capture",
+          "bars": 5,
+          "actions": [
+            {
+              "id": "record-1",
+              "type": "recordLoop",
+              "bar": 1,
+              "durationBars": 1,
+              "source": "Pluck",
+              "loop": "Pluck A"
+            },
+            {
+              "id": "record-2",
+              "type": "recordLoop",
+              "bar": 2,
+              "durationBars": 1,
+              "source": "Organ",
+              "loop": "Organ A"
+            },
+            {
+              "id": "record-3",
+              "type": "recordLoop",
+              "bar": 3,
+              "durationBars": 1,
+              "source": "Strings",
+              "loop": "Strings A"
+            },
+            {
+              "id": "record-4",
+              "type": "recordLoop",
+              "bar": 4,
+              "durationBars": 1,
+              "source": "Brass",
+              "loop": "Brass A"
+            }
+          ]
+        }
+      ],
+      "arrangement": [
+        "capture"
+      ],
+      "transition": {
+        "mode": "wait"
+      }
+    }
+  ]
+}

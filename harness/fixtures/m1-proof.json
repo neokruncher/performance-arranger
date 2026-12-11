@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "name": "Milestone 1 Proof",
+  "warningBars": 1,
+  "songs": [
+    {
+      "id": "proof",
+      "name": "Proof",
+      "bpm": 118,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [
+        {
+          "alias": "Tone",
+          "type": "audio",
+          "loops": ["Tone 1", "Tone 2", "Tone 3", "Tone 4"]
+        },
+        {
+          "alias": "Keys",
+          "type": "midi",
+          "loops": ["Keys 1", "Keys 2", "Keys 3", "Keys 4"]
+        }
+      ],
+      "assets": [],
+      "parts": [
+        {
+          "id": "capture-1",
+          "name": "Capture 1",
+          "bars": 1,
+          "actions": [
+            { "id": "record-tone-1", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 1" },
+            { "id": "record-keys-1", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 1" }
+          ]
+        },
+        {
+          "id": "capture-2",
+          "name": "Capture 2",
+          "bars": 1,
+          "actions": [
+            { "id": "record-tone-2", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 2" },
+            { "id": "record-keys-2", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 2" },
+            { "id": "capture-2-play-tone-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 1" },
+            { "id": "capture-2-play-keys-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 1" }
+          ]
+        },
+        {
+          "id": "capture-3",
+          "name": "Capture 3",
+          "bars": 1,
+          "actions": [
+            { "id": "record-tone-3", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 3" },
+            { "id": "record-keys-3", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 3" },
+            { "id": "capture-3-play-tone-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 1" },
+            { "id": "capture-3-play-keys-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 1" },
+            { "id": "capture-3-play-tone-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 2" },
+            { "id": "capture-3-play-keys-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 2" }
+          ]
+        },
+        {
+          "id": "capture-4",
+          "name": "Capture 4",
+          "bars": 1,
+          "actions": [
+            { "id": "record-tone-4", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 4" },
+            { "id": "record-keys-4", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 4" },
+            { "id": "capture-4-play-tone-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 1" },
+            { "id": "capture-4-play-keys-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 1" },
+            { "id": "capture-4-play-tone-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 2" },
+            { "id": "capture-4-play-keys-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 2" },
+            { "id": "capture-4-play-tone-3", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 3" },
+            { "id": "capture-4-play-keys-3", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 3" }
+          ]
+        },
+        {
+          "id": "hold",
+          "name": "Hold",
+          "bars": 1,
+          "actions": [
+            { "id": "hold-play-tone-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 2" },
+            { "id": "hold-play-keys-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 2" },
+            { "id": "hold-play-tone-3", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 3" },
+            { "id": "hold-play-keys-3", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 3" },
+            { "id": "hold-play-tone-4", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 4" },
+            { "id": "hold-play-keys-4", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 4" },
+            { "id": "hold-after-stop", "type": "holdAtEnd", "bar": 1 }
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "bars": 1,
+          "actions": [
+            { "id": "recover-play-tone-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 1" },
+            { "id": "recover-play-keys-1", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 1" },
+            { "id": "recover-play-tone-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 2" },
+            { "id": "recover-play-keys-2", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 2" },
+            { "id": "recover-play-tone-3", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 3" },
+            { "id": "recover-play-keys-3", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 3" },
+            { "id": "recover-play-tone-4", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Tone", "loop": "Tone 4" },
+            { "id": "recover-play-keys-4", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Keys", "loop": "Keys 4" },
+            { "id": "monitor-tone-on", "type": "monitorOn", "bar": 1, "durationBars": 1, "source": "Tone" },
+            { "id": "monitor-keys-on", "type": "monitorOn", "bar": 1, "durationBars": 1, "source": "Keys" }
+          ]
+        }
+      ],
+      "arrangement": ["capture-1", "capture-2", "capture-3", "capture-4", "hold", "recover"],
+      "transition": { "mode": "wait" }
+    }
+  ]
+}

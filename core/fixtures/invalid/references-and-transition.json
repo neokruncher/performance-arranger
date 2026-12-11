@@ -1,0 +1,19 @@
+{
+  "expectedErrorCodes": ["arrangement.part_missing", "transition.mode"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "References and Transition",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 1, "actions": [] }],
+      "arrangement": [{ "partId": "missing", "repeats": 1 }],
+      "transition": { "mode": "crossfade" }
+    }]
+  }
+}

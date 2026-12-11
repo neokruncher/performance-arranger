@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "liveVersion": "12.4.3",
+  "maxVersion": "9.1.4",
+  "observerBuild": "m0a-observer-15",
+  "shell": {
+    "sha256": "bad76213a8775a9d19565bfcbeaaaf4f6a5fd861c9eebedfe9de25821f529fe6",
+    "sizeBytes": 154796,
+    "shellBuild": "m0a-shell-8",
+    "serverBuild": "m0a-server-2",
+    "bridgeBuild": "m0a-v8-bridge-4",
+    "coldLoads": [
+      {
+        "session": "2026-08-23T09:16-07:00",
+        "liveAndMaxInitiallyStopped": false,
+        "runtimeProbePassed": true,
+        "explicitShutdownPassed": true
+      },
+      {
+        "session": "2026-08-23T09:19-07:00",
+        "liveAndMaxInitiallyStopped": true,
+        "runtimeProbePassed": true,
+        "explicitShutdownPassed": true
+      }
+    ],
+    "embeddedDependencyProof": {
+      "shellBuild": "m0a-shell-7",
+      "looseRuntimeFilesRemoved": true,
+      "runtimeProbePassed": true
+    }
+  },
+  "persistence": {
+    "shellBuild": "m0a-shell-7",
+    "scratchSet": "harness/out/test-show-persist Project/test-show-persist.als",
+    "planUtf8": "{\"m0a\":\"π\",\"bars\":7}",
+    "planBytes": [123, 34, 109, 48, 97, 34, 58, 34, 207, 128, 34, 44, 34, 98, 97, 114, 115, 34, 58, 55, 125],
+    "savedBlobReadbackExact": true,
+    "reopenReadbackExact": true
+  },
+  "quitSave": {
+    "status": "human-gated",
+    "explicitRuntimeShutdown": "supported",
+    "automatedLiveQuitAfterArrangerLoad": "unsupported",
+    "observedCrashSignature": {
+      "exception": "EXC_BAD_ACCESS",
+      "terminationFrame": "-[NSWindow makeKeyWindow]",
+      "context": "-[NSApplication terminate:]"
+    },
+    "fallback": "Save the approved scratch Set manually, shut down Arranger, remove the disposable device without saving that removal, then quit and reopen at a named human gate."
+  }
+}

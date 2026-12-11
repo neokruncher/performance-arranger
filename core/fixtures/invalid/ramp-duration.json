@@ -1,0 +1,19 @@
+{
+  "expectedErrorCodes": ["ramp.duration"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Ramp Duration",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 4, "actions": [{ "id": "ramp", "type": "rampParam", "bar": 1, "durationBars": 0, "target": "Filter Macro", "from": 0, "to": 1, "row": 0, "quantization": "bar", "warningBars": 2 }] }],
+      "arrangement": [{ "partId": "part", "repeats": 1 }],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

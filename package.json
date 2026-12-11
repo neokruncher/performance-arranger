@@ -1,0 +1,45 @@
+{
+  "name": "performance-arranger",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "Performance Arranger for Ableton Live: a Max for Live device that records and arranges live loops by Song and Part.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:public": "node tools/check-public.mjs",
+    "lint": "sh tools/guards.sh && node tools/check-syntax.mjs",
+    "pretest": "npm run -s build:device",
+    "test": "node tools/run-unit-tests.mjs",
+    "pretest:ui": "npm run -s build:device",
+    "test:ui": "node tools/gate-stamps.mjs --run test:ui -- npx playwright test",
+    "test:rehearsal": "playwright test --config playwright.rehearsal.config.js",
+    "test:live:narrow": "ARRANGER_U8_NARROW=1 node harness/live/hardening-gate.mjs",
+    "test:live": "node harness/live/hardening-gate.mjs",
+    "test:live:device-source": "node harness/live/device-source.mjs",
+    "test:live:device-cold": "node harness/live/production-cold-load.mjs",
+    "test:live:semantics": "node harness/live/semantics-gate.mjs",
+    "test:live:acceptance": "node harness/live/acceptance-gate.mjs",
+    "test:live:manual": "node harness/live/manual-suites.mjs",
+    "build:device": "node tools/build-shell-runtime.mjs --amxd",
+    "build:device:test": "node tools/build-shell-runtime.mjs --test",
+    "verify:all": "npm run lint && npm test && npm run test:ui && npm run test:live:acceptance && npm run test:live",
+    "gates:stamps": "node tools/gate-stamps.mjs",
+    "doctor": "node harness/live/doctor.mjs",
+    "verify:release": "npm run verify:all",
+    "spike:platform": "node harness/live/spike-platform.test.mjs",
+    "smoke:rig": "node tools/smoke-rig.mjs",
+    "spike:push": "node tools/spike-push.mjs",
+    "smoke:push": "node tools/smoke-push.mjs",
+    "media:demo": "node tools/capture-demo-media.mjs",
+    "release:zip": "node tools/build-release.mjs",
+    "release:refresh": "node harness/live/release-refresh.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "esbuild": "^0.28.2",
+    "ws": "^8.21.3"
+  }
+}

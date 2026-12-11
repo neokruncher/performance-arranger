@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "Northern Lights Show",
+  "songs": [
+    {
+      "id": "northern-lights",
+      "name": "Northern Lights",
+      "bpm": 118,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [
+        { "alias": "Guitar", "type": "audio", "loops": ["Guitar A", "Guitar B"] },
+        { "alias": "Synth", "type": "midi", "loops": ["Synth A"] }
+      ],
+      "assets": [
+        { "alias": "Drums", "kind": "clip" }
+      ],
+      "parts": [
+        {
+          "id": "intro",
+          "name": "Intro",
+          "bars": 4,
+          "actions": [
+            { "id": "intro-guitar-a", "type": "recordLoop", "bar": 1, "durationBars": 4, "source": "Guitar", "loop": "Guitar A" }
+          ]
+        },
+        {
+          "id": "verse-1",
+          "name": "Verse 1",
+          "bars": 8,
+          "actions": [
+            { "id": "verse-1-guitar-a", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Guitar", "loop": "Guitar A" },
+            { "id": "verse-1-synth-a", "type": "recordLoop", "bar": 1, "durationBars": 8, "source": "Synth", "loop": "Synth A" }
+          ]
+        },
+        {
+          "id": "chorus",
+          "name": "Chorus",
+          "bars": 8,
+          "actions": [
+            { "id": "chorus-guitar-a", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Guitar", "loop": "Guitar A" },
+            { "id": "chorus-synth-a", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Synth", "loop": "Synth A" },
+            { "id": "chorus-drums", "type": "launchClip", "bar": 1, "durationBars": 8, "asset": "Drums" }
+          ]
+        },
+        {
+          "id": "verse-2",
+          "name": "Verse 2",
+          "bars": 8,
+          "actions": [
+            { "id": "verse-2-guitar-b", "type": "recordLoop", "bar": 1, "durationBars": 8, "source": "Guitar", "loop": "Guitar B" }
+          ]
+        },
+        {
+          "id": "bridge",
+          "name": "Bridge",
+          "bars": 4,
+          "actions": [
+            { "id": "bridge-monitor", "type": "monitorOn", "bar": 1, "durationBars": 4, "source": "Guitar" },
+            { "id": "bridge-cue", "type": "cue", "bar": 3, "text": "Prepare guitar solo" },
+            { "id": "bridge-hold", "type": "holdAtEnd", "bar": 4 }
+          ]
+        },
+        {
+          "id": "final-chorus",
+          "name": "Final Chorus",
+          "bars": 16,
+          "actions": [
+            { "id": "final-guitar-a", "type": "playLoop", "bar": 1, "durationBars": 16, "source": "Guitar", "loop": "Guitar A" },
+            { "id": "final-guitar-b", "type": "playLoop", "bar": 1, "durationBars": 16, "source": "Guitar", "loop": "Guitar B" },
+            { "id": "final-synth-a", "type": "playLoop", "bar": 1, "durationBars": 16, "source": "Synth", "loop": "Synth A" },
+            { "id": "final-filter-start", "type": "setParam", "bar": 1, "target": "Filter Macro", "value": 0.2, "row": 0 },
+            { "id": "final-filter-ramp", "type": "rampParam", "bar": 9, "durationBars": 8, "target": "Filter Macro", "from": 0.2, "to": 0.8, "row": 0 }
+          ]
+        },
+        {
+          "id": "outro",
+          "name": "Outro",
+          "bars": 4,
+          "actions": [
+            { "id": "outro-fade", "type": "rampParam", "bar": 1, "durationBars": 4, "target": "Song Volume", "from": 1, "to": 0, "row": 0 },
+            { "id": "outro-continue", "type": "continueToNext", "bar": 4 }
+          ]
+        }
+      ],
+      "arrangement": ["intro", "verse-1", "chorus", "verse-2", "bridge", "final-chorus", "outro"],
+      "transition": { "mode": "autoAfterPart", "partId": "outro" }
+    }
+  ]
+}

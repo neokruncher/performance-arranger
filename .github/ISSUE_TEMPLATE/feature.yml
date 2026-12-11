@@ -1,0 +1,15 @@
+name: Feature request
+description: Something you would like the Arranger to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do in your music?
+      description: Describe the situation on stage or in rehearsal, not the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea (optional)

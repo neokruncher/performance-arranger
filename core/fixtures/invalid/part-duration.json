@@ -1,0 +1,19 @@
+{
+  "expectedErrorCodes": ["part.duration"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Part Duration",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 0, "actions": [] }],
+      "arrangement": [{ "partId": "part", "repeats": 1 }],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

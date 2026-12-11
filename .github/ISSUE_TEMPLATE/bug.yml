@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as the user guide says it should.
+labels: [bug]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: macOS, Ableton Live, and the Performance Arranger release.
+      placeholder: macOS 26.3, Live 12.4.17 Suite, Arranger v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: Step by step, starting from opening the Set. Say whether it is the Demo, the Starter or your own Set.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal file (optional)
+      description: The newest file in ~/arranger-harness/hud-journal/ helps a great deal. It holds timing events, not audio. Drag it here.

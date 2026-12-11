@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Performance Arranger</title>
+    <link rel="stylesheet" href="/hud.css">
+  </head>
+  <body>
+    <main class="hud" data-testid="hud" data-state="Idle">
+      <!-- HUD item 1 (maintainer, 2026-09-16): one line at the top — the Song, the
+           transport, the tempo. The old SONG — OF — eyebrow is gone; the
+           count rides the title as a small tabular fraction, like the beat
+           square's 12/12. -->
+      <!-- HP5 (maintainer, 2026-09-17): the header and the top row are ONE grid and
+           each is a `subgrid` of it, so the transport does not merely look
+           aligned with the status box below it — it is in the same column.
+           Column 1 the title, column 2 the Song count over the current Song's
+           follow action, column 3 the transport, column 4 the connection
+           above the monitor rail. -->
+      <div class="head-stack">
+      <header class="show-header">
+        <div class="title-line">
+          <h1 data-testid="song-name">ARRANGER</h1>
+        </div>
+        <!-- HP5: `1/8` leaves the title for the column above the flashing beat
+             square, with the follow action the set-list cards no longer carry
+             stacked beneath it — "1/8 over HOLD" (the maintainer). It is the CURRENT
+             Song's follow, the one thing about the rest of the set a performer
+             needs mid-song. -->
+        <div class="song-stack">
+          <span class="song-count" data-testid="show-position">—/—</span>
+          <span class="song-follow" data-testid="show-follow"></span>
+        </div>
+        <!-- F12e/PF6 put these in the top row beside the BPM; item 1 lifts
+             them into the header line itself, on ONE line that shrinks to
+             fit and never wraps (the maintainer's choice over wrapping). -->
+        <div class="header-transport" aria-label="Secondary controls">
+          <div class="controls compact">
+            <!-- HP2 (maintainer, 2026-09-17): the transport in the maintainer's order --
+                 restart, forward, back, pause, hear take, hold, edit -- and
+                 every action but Edit set is an icon. S4e's rule now covers
+                 all of them: the words are the accessible name and the
+                 tooltip, so nothing is named only by a shape.
+                 The icons were chosen from rendered candidates in real button
+                 chrome at 3x (`~/Desktop/hud-mockups/hp2-icon-*.png`). The
+                 rejected ones are recorded in the ledger: a bar-and-chevron
+                 Restart was indistinguishable from Back two slots away, and a
+                 play-triangle Hear take read as START, which is the action
+                 panel's job. -->
+            <!-- Restart Set CLEARS EVERY RECORDED TAKE. As a word it argued
+                 for itself; as a glyph it cannot, so a tap does nothing and
+                 the same 500 ms hold as Stop fires it (maintainer, 2026-09-17, over
+                 a confirming toast -- the status cell already writes
+                 "Restarting set - clearing recorded takes", so the toast would
+                 have been a second voice saying it after the fact, where the
+                 hold asks before). `data-hold` is what wires that. -->
+            <button class="primary glyph" type="button" data-performance-action="reset" data-hold="true" aria-label="Restart Set" title="Restart Set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
+            <button class="primary glyph" type="button" data-performance-action="next-song" aria-label="Next Song" title="Next Song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5z"/><rect x="16" y="5.5" width="3" height="13" rx="1"/></svg></button>
+            <button class="primary glyph" type="button" data-performance-action="previous-song" aria-label="Last Song" title="Last Song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.5v13L9.5 12z"/><rect x="5" y="5.5" width="3" height="13" rx="1"/></svg></button>
+            <!-- hud.js swaps Pause and Resume together (GLYPHS). -->
+            <button class="primary glyph" type="button" data-performance-action="toggle" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+            <!-- E4 (maintainer at the rig, 2026-09-15): "after stop i want it to
+                 stop. but IF i want to listen again restart the loop from
+                 top." Shown only at Complete, and only when a take exists;
+                 hud.js swaps it for a stop square while it plays. Item 1
+                 (maintainer, 2026-09-16): it RESERVES its slot when it cannot act,
+                 so no other control moves mid-show. HP2: as a glyph that
+                 reserved hole is ~36px instead of ~100px. -->
+            <button class="primary glyph reserved" type="button" data-performance-action="listen" data-testid="listen-take" aria-label="Hear take" title="Hear take" aria-hidden="true" tabindex="-1" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg></button>
+            <!-- V7 (maintainer, 2026-09-07): Hold and Skip move here from the Max
+                 device panel. PF6 names them for the Section they act on.
+                 PFR (maintainer, 2026-09-08): Skip Section is hidden for now. It
+                 skips the whole Part, recordings included, which read as
+                 "it skipped my take"; the control and the Push slot stay
+                 (hud.js CONTROL_STATES, device/src/controller-params.js).
+                 HP2: an open hand, the maintainer's own choice of shape. -->
+            <button class="glyph" type="button" data-control="hold" aria-label="Hold Section" title="Hold Section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 5.5V20c0 2.2-1.8 4-4 4h-7.3c-1.08 0-2.1-.43-2.85-1.19L1 14.83s1.26-1.23 1.3-1.25c.22-.19.49-.29.79-.29.22 0 .42.06.6.16.04.01 4.31 2.46 4.31 2.46V4c0-.83.67-1.5 1.5-1.5S11 3.17 11 4v5.5h1.5V1.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v8H17V2.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v7h1.5v-4c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5z"/></svg></button>
+            <button class="edit-show" type="button" data-navigation="editor">Edit set</button>
+          </div>
+        </div>
+        <!-- HP5: above the monitor rail, not beside the title. This element's
+             label is not always the word LIVE — it also carries
+             `Authorization required` and `Connection error` (hud.js), and
+             between the title and the transport a long one shoved the whole
+             transport sideways. Here it has the rail's column to itself. -->
+        <div class="connection" data-testid="connection" data-connected="false">
+          <span aria-hidden="true"></span>
+          <strong>CONNECTING</strong>
+        </div>
+      </header>
+
+      <section class="top-row" aria-label="Performance cues">
+        <!-- F12b/F12d: the action panel is the one lifecycle control and wears
+             only its face; everything the performer reads is in the status
+             cell. -->
+        <div class="cell cue-panel tone-stopped" data-testid="cue" data-tone="stopped" data-face="start" role="button" tabindex="0" aria-label="START">
+          <p class="action-face" data-testid="action-face">START</p>
+        </div>
+        <!-- F12c: the whole square is the metronome. PF6 (maintainer, 2026-09-08):
+             double size; the count-in numeral moved to the status line. S4d
+             (maintainer, 2026-09-14): the beat within the bar big, the Part's bar
+             fraction small beneath it, beat 1 in its own colour. -->
+        <div class="cell beat-cell" data-testid="beat-cell" data-mode="off">
+          <span class="beat-count" data-testid="beat-count" data-empty="true">—</span>
+          <span class="bar-count" data-testid="bar-count">—/—</span>
+          <!-- HP2 (maintainer, 2026-09-17): the tempo and meter leave their own box
+               in the header for one small line here. "Just need small
+               indicator as not monitored much." -->
+          <span class="beat-tempo" data-testid="tempo">—</span>
+        </div>
+        <!-- F12d: ONE status area — what to do next, the authored cue, or
+             where we are; never an id, never telemetry. Item 1 (the maintainer,
+             2026-09-16): it takes the EXACT slot the transport left, so the
+             action panel, the beat square and the monitor rail keep their
+             positions and widths. -->
+        <div class="cell status-cell tone-stopped" data-testid="status" data-tone="stopped" aria-live="assertive" aria-label="Status">
+          <!-- Maintainer, 2026-09-20: the CUE you wrote leads the cell, in its own
+               colour, never dimmed; the action you must prepare for is under
+               it. -->
+          <p class="status-cue" data-testid="status-cue" hidden></p>
+          <p class="eyebrow status-kicker" data-testid="status-kicker">STANDBY</p>
+          <p class="status-primary" data-testid="status-primary">CONNECTING TO ARRANGER</p>
+          <p class="status-secondary" data-testid="status-secondary">&nbsp;</p>
+        </div>
+        <!-- S2e (maintainer, 2026-09-09): PF4's Sound Check becomes a Source
+             selection. A rail along the row's right edge: AUDIO toggles and
+             MIDI radio buttons plus OFF, each cell the track name Live shows
+             and, when the Song has a sound (S2c), the Rack chain beneath.
+             Offered at Idle and Ready; the pressed state is the runtime's.
+             The cells are built by hud.js from hudState.monitor.sources. -->
+        <!-- HP1 (maintainer, 2026-09-17): MIDI group first, then AUDIO, three cells
+             across in each, and OFF replaced by one wide toggle in the cells
+             after the last audio Source. -->
+        <div class="cell monitor-rail" data-testid="monitor-rail" aria-label="Monitor">
+          <div class="monitor-column" data-monitor-column="midi">
+            <p class="cell-label monitor-column-label">MIDI</p>
+            <div class="monitor-cells" data-testid="monitor-midi" role="radiogroup" aria-label="MIDI monitor"></div>
+          </div>
+          <div class="monitor-column" data-monitor-column="audio">
+            <p class="cell-label monitor-column-label">AUDIO</p>
+            <div class="monitor-cells" data-testid="monitor-audio" role="group" aria-label="Audio monitor"></div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <section class="song-layout" data-testid="song-layout" hidden aria-label="Full song layout">
+        <div class="layout-grid" data-testid="layout-grid"></div>
+        <p class="layout-caption" data-testid="layout-caption">&nbsp;</p>
+      </section>
+
+      <!-- F12h: the set list — every song of the active set with its follow
+           action, the current row marked, the next row marked. A tap jumps
+           when idle; while the set moves the same 500 ms hold as Stop guards
+           it, because a jump stops the performance first. -->
+      <details class="set-list" data-testid="set-list" open>
+        <summary><span class="cell-label">Set list</span> <span class="set-list-name" data-testid="set-list-name"></span></summary>
+        <ol class="set-list-rows" data-testid="set-list-rows"></ol>
+      </details>
+
+      <!-- F12d: a transient toast for errors and warnings only. -->
+      <section class="runtime-message" data-testid="runtime-message" hidden aria-live="assertive"></section>
+      <div class="stale-overlay" data-testid="stale-overlay" hidden aria-live="assertive">
+        <p class="stale-title">STALE</p>
+        <p class="stale-text" data-testid="stale-text">Connection lost &middot; reconnecting&hellip;</p>
+      </div>
+
+    </main>
+    <script type="module" src="/hud.js"></script>
+  </body>
+</html>

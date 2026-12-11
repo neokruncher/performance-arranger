@@ -1,0 +1,19 @@
+{
+  "expectedErrorCodes": ["action.out_of_bounds"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Action Bounds",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 4, "actions": [{ "id": "late-cue", "type": "cue", "bar": 5, "text": "Too late", "quantization": "bar", "warningBars": 2 }] }],
+      "arrangement": [{ "partId": "part", "repeats": 1 }],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

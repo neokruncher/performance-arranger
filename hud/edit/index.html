@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Arranger · Set Editor</title>
+    <link rel="stylesheet" href="/edit/editor.css">
+  </head>
+  <body>
+    <!-- F12g (maintainer, 2026-09-02): the header is Perform · Advanced, centered.
+         Performance controls live on the HUD only.
+         Maintainer, 2026-09-20: the four buttons a hand reaches for while editing sit
+         out on the bar — Perform, Undo, Redo, Preflight. "New Setlist" left the
+         header; the Setlist rail's "+" is the one that builds a Set. Check Rig
+         and Refresh banks became one button: Check Rig already refreshed both
+         banks on its way in, so Preflight is the all-purpose one. -->
+    <header class="app-header">
+      <div class="app-title">
+        <div class="app-title-block">
+          <p class="eyebrow">Performance Arranger</p>
+          <h1>Set Editor</h1>
+        </div>
+      </div>
+      <div class="header-actions" data-testid="header-actions">
+        <button type="button" class="perform" data-action="perform" data-testid="perform" data-runtime-operation>Perform</button>
+        <button type="button" data-action="undo" data-testid="undo" data-requires-plan>Undo</button>
+        <button type="button" data-action="redo" data-testid="redo" data-requires-plan>Redo</button>
+        <button type="button" data-action="preflight" data-testid="preflight" data-requires-plan data-runtime-operation>Preflight</button>
+        <details class="header-advanced" data-testid="advanced-menu">
+          <summary>Advanced</summary>
+          <div>
+            <button type="button" data-action="export" data-requires-plan>Export JSON</button>
+            <label class="file-button">
+              Import JSON
+              <input data-testid="import-file" type="file" accept="application/json,.json" data-runtime-operation>
+            </label>
+            <button type="button" data-action="clear-takes" data-testid="clear-takes" data-requires-plan data-runtime-operation>Clear takes</button>
+            <button type="button" class="delete" data-action="new-show" data-testid="new-show" data-runtime-operation>Replace every Setlist with a starter…</button>
+          </div>
+        </details>
+      </div>
+      <!-- Compact workspace (maintainer, 2026-09-18): the plan status is a badge
+           beside the connection; its line and findings are a popover. -->
+      <div class="header-status">
+        <section class="validation" data-testid="validation" data-valid="false" aria-live="polite"></section>
+        <span class="connection" data-testid="editor-connection" data-connected="false">Connecting</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="notice" data-testid="editor-notice" hidden aria-live="polite"></section>
+      <section class="first-run" data-testid="first-run" hidden>
+        <p class="eyebrow">First run</p>
+        <h2>Create your first Setlist</h2>
+        <p>A starter Setlist includes the standard fixed Rig, one Song, and one editable Part. No JSON is required.</p>
+        <button type="button" data-action="new-show" data-runtime-operation>Create starter Setlist</button>
+        <div class="plan-load-error" data-testid="plan-load-error" hidden></div>
+      </section>
+
+      <div class="editor-body">
+      <!-- F12g: the set list beside the arranger. Selecting a song opens it;
+           add, remove, duplicate, reorder; switch, rename, add, delete sets. -->
+      <aside class="set-panel" data-testid="set-panel" hidden>
+        <!-- Rail (maintainer, 2026-09-18): the chips live here, always in reach, in
+             a fold that starts open; then one Set row (switch · rename · new ·
+             delete) and the Song list with its +. Delete and rename of a Song
+             stay on the row's right-click menu. -->
+        <details class="chip-panel" data-testid="chip-panel" open>
+          <summary>Chips</summary>
+          <div class="palette" data-testid="palette" role="toolbar" aria-label="Blocks: pick one up and drop it on a lane"></div>
+        </details>
+        <div class="set-block">
+        <p class="eyebrow">Setlist</p>
+        <div class="set-row">
+          <select data-testid="set-selector" aria-label="Set" data-requires-plan></select>
+          <button type="button" class="icon-button" data-action="rename-set" data-testid="rename-set" title="Rename Set" data-requires-plan>✎</button>
+          <button type="button" class="icon-button" data-action="new-set" data-testid="new-set" title="New Setlist" data-requires-plan data-runtime-operation>+</button>
+          <button type="button" class="icon-button delete" data-action="delete-set" data-testid="delete-set" title="Delete Set" data-requires-plan>×</button>
+        </div>
+        <label class="field show-name-field" data-testid="show-name-field" hidden>
+          Set name
+          <input data-testid="show-name" type="text" placeholder="Untitled Set" data-requires-plan>
+        </label>
+        </div>
+        <div class="song-block">
+        <div class="song-list-head">
+          <p class="eyebrow">Song list</p>
+          <button type="button" class="icon-button" data-action="add-song" data-testid="new-song" title="Add Song" data-requires-plan>+</button>
+        </div>
+        <ol class="set-songs" data-testid="set-songs"></ol>
+        <div class="set-footer" data-testid="add-library-song-row">
+          <select data-testid="library-songs" aria-label="Add a Song from the library" data-requires-plan></select>
+          <button type="button" data-action="add-library-song" data-testid="add-library-song" data-requires-plan>Add</button>
+        </div>
+        </div>
+      </aside>
+      <div class="editor-content" data-testid="editor-content">
+
+      <section class="arranger" data-testid="song-arranger">
+        <header class="section-header">
+          <div>
+            <input class="song-name-input" data-testid="editor-song-name" aria-label="Song name" type="text" placeholder="Song name" data-requires-plan>
+          </div>
+          <div class="song-tools">
+            <label class="field">
+              Capture click
+              <!-- Maintainer, 2026-09-18: the five modes, in his order; a CLICK chip on
+                   the Capture click lane forces the click on wherever it sits. -->
+              <select data-testid="capture-metronome" data-requires-plan>
+                <option value="leadIn">Lead-in only</option>
+                <option value="firstRecord">Lead-in + first record</option>
+                <option value="allRecords">Lead-in + all records</option>
+                <option value="always">Always</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="field">
+              Transition
+              <select data-testid="song-transition" data-requires-plan>
+                <option value="wait">Wait for Continue</option>
+                <option value="auto">Automatic</option>
+                <option value="autoAfterPart">Automatic after Part</option>
+              </select>
+            </label>
+            <label class="field transition-part" data-testid="transition-part-field" hidden>
+              After Part
+              <select data-testid="transition-part" data-requires-plan></select>
+            </label>
+            <div class="field song-key" data-testid="song-key">
+              Key
+              <span class="key-pickers">
+                <select data-testid="song-key-root" aria-label="Song key root" data-requires-plan></select>
+                <select data-testid="song-key-scale" aria-label="Song key scale" data-requires-plan></select>
+              </span>
+            </div>
+            <label class="song-tempo">BPM
+              <input data-testid="editor-tempo" type="number" min="1" step="0.1" data-requires-plan>
+            </label>
+          </div>
+        </header>
+      </section>
+
+      <!-- EC3/EC4 (maintainer, 2026-09-16): the Part folder tabs sit on the editor —
+           drag to reorder, Alt-drag duplicates, right-click / Delete removes,
+           double-click renames, "+" adds a Part. Full Song is an inner tab. -->
+      <div class="tab-strips" data-testid="tab-strips">
+        <nav class="tab-strip part-tabs" data-testid="part-tabs" role="tablist" aria-label="Parts and Full Song" hidden></nav>
+      </div>
+
+      <section class="part-editor" data-testid="part-editor" tabindex="-1">
+        <header class="section-header part-header">
+          <div class="part-title-row">
+            <h2 data-testid="selected-part-name">Part</h2>
+            <!-- EC4: bars, repeats, key and hold moved up beside the title;
+                 the Parts deck is gone and the tabs carry rename/reorder/etc. -->
+            <div class="part-meta" data-testid="part-meta"></div>
+          </div>
+        </header>
+        <div class="bar-ruler" data-testid="bar-ruler"></div>
+        <div class="action-grid" data-testid="action-grid"></div>
+        <div class="editor-bottom">
+          <aside class="inspector" data-testid="inspector">
+            <p class="empty-inspector">Select an action block to inspect it.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="full-song-layout" data-testid="full-song-layout" tabindex="-1">
+        <!-- Maintainer, 2026-09-20: one line — the title, then the zoom and Fit.
+             The "Read-only" eyebrow, the word "Zoom" and the finite-bar count
+             are gone; the help line below still says nothing is edited here,
+             and the canvas carries the bar count as `data-total-bars`. -->
+        <header class="section-header full-song-header">
+          <h2>Full Song Viewer</h2>
+          <div class="full-song-controls">
+            <input data-testid="full-song-zoom" type="range" min="18" max="90" step="6" value="36" aria-label="Zoom">
+            <button type="button" data-action="fit-full-song" data-testid="fit-full-song">Fit to width</button>
+          </div>
+        </header>
+        <p class="section-help full-song-help">
+          Nothing is edited here: double-click a Part to open it. A repeated Part is one Part, so editing it changes every occurrence; duplicate the Part for an independent variation.
+        </p>
+        <div class="full-song-scroll" data-testid="full-song-scroll">
+          <div class="full-song-canvas" data-testid="full-song-canvas"></div>
+        </div>
+      </section>
+
+      <!-- EC4: Song Sources and Assets are Song-scoped and now sit BELOW the
+           editor (maintainer, 2026-09-16). The two Banks are Set-level and live in
+           Rig & assignments at the foot of the page. -->
+      <!-- Maintainer, 2026-09-18: no section heading and no help prose; the two
+           sub-sections carry their own titles. -->
+      <section class="song-scope" data-testid="song-scope">
+        <div class="rig-columns bank-layout">
+          <section class="song-reference-section">
+            <!-- Maintainer, 2026-09-18: one card per rig track — a lane the Song uses, or
+                 a dimmed track with a + that adds one. The + Source picker is gone. -->
+            <h3>Song Lane Assignments</h3>
+            <div class="assignment-list" data-testid="source-assignments"></div>
+          </section>
+          <section class="song-reference-section">
+            <h3>Song Clips</h3>
+            <div class="assignment-list" data-testid="song-assets"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Maintainer, 2026-09-18: one title. The Rig Profile picker is gone — it
+           only ever showed the plan's one profile, with nothing to choose —
+           and so are the capacity line and the help prose. -->
+      <section class="rig-editor" data-testid="rig-editor">
+        <div class="rig-columns bank-layout">
+          <section class="bank-section">
+            <h3>Inputs</h3>
+            <div class="assignment-list input-table" data-testid="source-bank"></div>
+          </section>
+          <section class="bank-section">
+            <div class="subsection-heading">
+              <h3>Prerecorded Clips</h3>
+            </div>
+            <div class="assignment-list" data-testid="asset-bank"></div>
+          </section>
+        </div>
+      </section>
+      </div>
+      </div>
+    </main>
+
+    <!-- The maintainer's ruling, 2026-09-22: no editing while the Set plays. While a
+         Show is in progress this covers the page (header and main are inert
+         under it) and its two buttons are the only things that act. It lifts
+         when the runtime publishes the Show as ended. -->
+    <div class="show-lock" data-testid="show-lock" role="alertdialog" aria-modal="true"
+         aria-labelledby="show-lock-title" aria-describedby="show-lock-song" hidden>
+      <div class="show-lock-card">
+        <p class="eyebrow">Performing</p>
+        <h2 id="show-lock-title">Set is playing — Stop to edit</h2>
+        <p class="show-lock-song" id="show-lock-song" data-testid="show-lock-song"></p>
+        <div class="show-lock-actions">
+          <button type="button" class="show-lock-stop" data-testid="show-lock-stop">Stop</button>
+          <button type="button" class="show-lock-reset" data-testid="show-lock-reset-song">Reset Song</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/edit/editor.js"></script>
+  </body>
+</html>

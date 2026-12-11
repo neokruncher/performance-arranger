@@ -1,0 +1,183 @@
+{
+  "expectedErrorCodes": [
+    "lane.exhausted"
+  ],
+  "plan": {
+    "schemaVersion": 2,
+    "name": "Nine MIDI Loops At Once",
+    "songs": [
+      {
+        "id": "nine-midi-loops",
+        "name": "Nine MIDI Loops",
+        "bpm": 120,
+        "timeSig": {
+          "num": 4,
+          "den": 4
+        },
+        "captureMetronome": "allRecords",
+        "sources": [
+          {
+            "alias": "Keys",
+            "type": "midi",
+            "sourceBankId": "source-midi-1",
+            "loops": [
+              "Keys A"
+            ]
+          },
+          {
+            "alias": "Bass",
+            "type": "midi",
+            "sourceBankId": "source-midi-2",
+            "loops": [
+              "Bass A"
+            ]
+          },
+          {
+            "alias": "Pad",
+            "type": "midi",
+            "sourceBankId": "source-midi-3",
+            "loops": [
+              "Pad A"
+            ]
+          },
+          {
+            "alias": "Lead",
+            "type": "midi",
+            "sourceBankId": "source-midi-4",
+            "loops": [
+              "Lead A"
+            ]
+          },
+          {
+            "alias": "Strings",
+            "type": "midi",
+            "sourceBankId": "source-midi-5",
+            "loops": [
+              "Strings A"
+            ]
+          },
+          {
+            "alias": "Choir",
+            "type": "midi",
+            "sourceBankId": "source-midi-6",
+            "loops": [
+              "Choir A"
+            ]
+          },
+          {
+            "alias": "Keys 2",
+            "type": "midi",
+            "sourceBankId": "source-midi-1",
+            "loops": [
+              "Keys 2 A"
+            ]
+          },
+          {
+            "alias": "Bass 2",
+            "type": "midi",
+            "sourceBankId": "source-midi-2",
+            "loops": [
+              "Bass 2 A"
+            ]
+          },
+          {
+            "alias": "Pad 2",
+            "type": "midi",
+            "sourceBankId": "source-midi-3",
+            "loops": [
+              "Pad 2 A"
+            ]
+          }
+        ],
+        "assets": [],
+        "parts": [
+          {
+            "id": "capture",
+            "name": "Capture",
+            "bars": 10,
+            "actions": [
+              {
+                "id": "record-1",
+                "type": "recordLoop",
+                "bar": 1,
+                "durationBars": 1,
+                "source": "Keys",
+                "loop": "Keys A"
+              },
+              {
+                "id": "record-2",
+                "type": "recordLoop",
+                "bar": 2,
+                "durationBars": 1,
+                "source": "Bass",
+                "loop": "Bass A"
+              },
+              {
+                "id": "record-3",
+                "type": "recordLoop",
+                "bar": 3,
+                "durationBars": 1,
+                "source": "Pad",
+                "loop": "Pad A"
+              },
+              {
+                "id": "record-4",
+                "type": "recordLoop",
+                "bar": 4,
+                "durationBars": 1,
+                "source": "Lead",
+                "loop": "Lead A"
+              },
+              {
+                "id": "record-5",
+                "type": "recordLoop",
+                "bar": 5,
+                "durationBars": 1,
+                "source": "Strings",
+                "loop": "Strings A"
+              },
+              {
+                "id": "record-6",
+                "type": "recordLoop",
+                "bar": 6,
+                "durationBars": 1,
+                "source": "Choir",
+                "loop": "Choir A"
+              },
+              {
+                "id": "record-7",
+                "type": "recordLoop",
+                "bar": 7,
+                "durationBars": 1,
+                "source": "Keys 2",
+                "loop": "Keys 2 A"
+              },
+              {
+                "id": "record-8",
+                "type": "recordLoop",
+                "bar": 8,
+                "durationBars": 1,
+                "source": "Bass 2",
+                "loop": "Bass 2 A"
+              },
+              {
+                "id": "record-9",
+                "type": "recordLoop",
+                "bar": 9,
+                "durationBars": 1,
+                "source": "Pad 2",
+                "loop": "Pad 2 A"
+              }
+            ]
+          }
+        ],
+        "arrangement": [
+          "capture"
+        ],
+        "transition": {
+          "mode": "wait"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "name": "M15 Three Song Show",
+  "warningBars": 1,
+  "songs": [
+    {
+      "id": "opening",
+      "name": "Opening",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [
+        { "id": "opening", "name": "Opening", "bars": 1, "actions": [] }
+      ],
+      "arrangement": ["opening"],
+      "transition": { "mode": "auto" }
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "bpm": 150,
+      "timeSig": { "num": 3, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [
+        { "id": "handoff", "name": "Handoff", "bars": 1, "actions": [] }
+      ],
+      "arrangement": ["handoff"],
+      "transition": { "mode": "autoAfterPart", "partId": "handoff" }
+    },
+    {
+      "id": "finale",
+      "name": "Finale",
+      "bpm": 180,
+      "timeSig": { "num": 5, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [
+        {
+          "id": "hold",
+          "name": "Hold",
+          "bars": 1,
+          "actions": [
+            { "id": "wait", "type": "holdAtEnd", "bar": 1 }
+          ]
+        }
+      ],
+      "arrangement": ["hold"],
+      "transition": { "mode": "wait" }
+    }
+  ]
+}

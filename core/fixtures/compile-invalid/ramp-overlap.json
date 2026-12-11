@@ -1,0 +1,21 @@
+{
+  "expectedErrorCodes": ["ramp.overlap"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Ramp Overlap",
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 4, "actions": [
+        { "id": "ramp-a", "type": "rampParam", "bar": 1, "durationBars": 3, "target": "Filter Macro", "from": 0, "to": 0.5, "row": 0 },
+        { "id": "ramp-b", "type": "rampParam", "bar": 2, "durationBars": 3, "target": "Filter Macro", "from": 0.5, "to": 1, "row": 1 }
+      ] }],
+      "arrangement": ["part"],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

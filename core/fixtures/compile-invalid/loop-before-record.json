@@ -1,0 +1,18 @@
+{
+  "expectedErrorCodes": ["loop.play_before_record"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Loop Before Record",
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [{ "alias": "Guitar", "type": "audio", "loops": ["Guitar A"] }],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 1, "actions": [{ "id": "play", "type": "playLoop", "bar": 1, "durationBars": 1, "source": "Guitar", "loop": "Guitar A" }] }],
+      "arrangement": ["part"],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

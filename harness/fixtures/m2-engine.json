@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "Milestone 2 Engine Stress",
+  "warningBars": 1,
+  "songs": [
+    {
+      "id": "engine-stress",
+      "name": "Engine Stress",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [
+        {
+          "alias": "Lane",
+          "type": "midi",
+          "rerecord": true,
+          "loops": [
+            "Loop 01",
+            "Loop 02",
+            "Loop 03",
+            "Loop 04",
+            "Loop 05",
+            "Loop 06",
+            "Loop 07",
+            "Loop 08",
+            "Loop 09",
+            "Loop 10",
+            "Loop 11",
+            "Loop 12"
+          ]
+        }
+      ],
+      "assets": [
+        { "alias": "Bed", "kind": "clip", "quantization": "bar" },
+        { "alias": "Hit", "kind": "oneShot", "quantization": "beat" }
+      ],
+      "parts": [
+        {
+          "id": "capture",
+          "name": "Capture",
+          "bars": 12,
+          "actions": [
+            { "id": "record-01", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Lane", "loop": "Loop 01" },
+            { "id": "record-02", "type": "recordLoop", "bar": 2, "durationBars": 1, "source": "Lane", "loop": "Loop 02" },
+            { "id": "record-03", "type": "recordLoop", "bar": 3, "durationBars": 1, "source": "Lane", "loop": "Loop 03" },
+            { "id": "record-04", "type": "recordLoop", "bar": 4, "durationBars": 1, "source": "Lane", "loop": "Loop 04" },
+            { "id": "record-05", "type": "recordLoop", "bar": 5, "durationBars": 1, "source": "Lane", "loop": "Loop 05" },
+            { "id": "record-06", "type": "recordLoop", "bar": 6, "durationBars": 1, "source": "Lane", "loop": "Loop 06" },
+            { "id": "record-07", "type": "recordLoop", "bar": 7, "durationBars": 1, "source": "Lane", "loop": "Loop 07" },
+            { "id": "record-08", "type": "recordLoop", "bar": 8, "durationBars": 1, "source": "Lane", "loop": "Loop 08" },
+            { "id": "record-09", "type": "recordLoop", "bar": 9, "durationBars": 1, "source": "Lane", "loop": "Loop 09" },
+            { "id": "record-10", "type": "recordLoop", "bar": 10, "durationBars": 1, "source": "Lane", "loop": "Loop 10" },
+            { "id": "record-11", "type": "recordLoop", "bar": 11, "durationBars": 1, "source": "Lane", "loop": "Loop 11" },
+            { "id": "record-12", "type": "recordLoop", "bar": 12, "durationBars": 1, "source": "Lane", "loop": "Loop 12" },
+            { "id": "play-01", "type": "playLoop", "bar": 2, "durationBars": 11, "source": "Lane", "loop": "Loop 01" },
+            { "id": "play-02", "type": "playLoop", "bar": 3, "durationBars": 10, "source": "Lane", "loop": "Loop 02" },
+            { "id": "play-03", "type": "playLoop", "bar": 4, "durationBars": 9, "source": "Lane", "loop": "Loop 03" },
+            { "id": "play-04", "type": "playLoop", "bar": 5, "durationBars": 8, "source": "Lane", "loop": "Loop 04" },
+            { "id": "play-05", "type": "playLoop", "bar": 6, "durationBars": 7, "source": "Lane", "loop": "Loop 05" },
+            { "id": "play-06", "type": "playLoop", "bar": 7, "durationBars": 6, "source": "Lane", "loop": "Loop 06" },
+            { "id": "play-07", "type": "playLoop", "bar": 8, "durationBars": 5, "source": "Lane", "loop": "Loop 07" },
+            { "id": "play-08", "type": "playLoop", "bar": 9, "durationBars": 4, "source": "Lane", "loop": "Loop 08" },
+            { "id": "play-09", "type": "playLoop", "bar": 10, "durationBars": 3, "source": "Lane", "loop": "Loop 09" },
+            { "id": "play-10", "type": "playLoop", "bar": 11, "durationBars": 2, "source": "Lane", "loop": "Loop 10" },
+            { "id": "play-11", "type": "playLoop", "bar": 12, "durationBars": 1, "source": "Lane", "loop": "Loop 11" }
+          ]
+        },
+        {
+          "id": "prove",
+          "name": "Prove",
+          "bars": 8,
+          "actions": [
+            { "id": "launch-bed", "type": "launchClip", "bar": 1, "durationBars": 8, "asset": "Bed" },
+            { "id": "prove-01", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 01" },
+            { "id": "prove-02", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 02" },
+            { "id": "prove-03", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 03" },
+            { "id": "prove-04", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 04" },
+            { "id": "prove-05", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 05" },
+            { "id": "prove-06", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 06" },
+            { "id": "prove-07", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 07" },
+            { "id": "prove-08", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 08" },
+            { "id": "prove-09", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 09" },
+            { "id": "prove-10", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 10" },
+            { "id": "prove-11", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 11" },
+            { "id": "prove-12", "type": "playLoop", "bar": 1, "durationBars": 8, "source": "Lane", "loop": "Loop 12" }
+          ]
+        }
+      ],
+      "arrangement": ["capture", "prove"],
+      "transition": { "mode": "wait" }
+    }
+  ]
+}

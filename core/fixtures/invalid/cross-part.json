@@ -1,0 +1,25 @@
+{
+  "expectedErrorCodes": ["action.out_of_bounds"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Cross Part",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [{ "alias": "Guitar", "type": "audio", "loops": ["Guitar A"] }],
+      "assets": [],
+      "parts": [
+        { "id": "first", "name": "First", "bars": 4, "actions": [
+          { "id": "record", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Guitar", "loop": "Guitar A", "quantization": "bar", "warningBars": 2 },
+          { "id": "long-play", "type": "playLoop", "bar": 2, "durationBars": 6, "source": "Guitar", "loop": "Guitar A", "quantization": "bar", "warningBars": 2 }
+        ] },
+        { "id": "second", "name": "Second", "bars": 4, "actions": [] }
+      ],
+      "arrangement": [{ "partId": "first", "repeats": 1 }, { "partId": "second", "repeats": 1 }],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

@@ -1,0 +1,8 @@
+# Built devices and Live Sets are binary and cannot be merged or reviewed as
+# text. Only the maintainer commits them.
+*.amxd              @neokruncher
+*.als               @neokruncher
+/device/build/      @neokruncher
+/template/          @neokruncher
+/harness/test-show/ @neokruncher
+/.github/           @neokruncher

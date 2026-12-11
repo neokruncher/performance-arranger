@@ -1,0 +1,45 @@
+{
+  "expectedErrorCodes": ["voice.exhausted"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Voice Exhaustion",
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [{ "alias": "Guitar", "type": "audio", "loops": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13"] }],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 14, "actions": [
+        { "id": "record-1", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Guitar", "loop": "L1" },
+        { "id": "record-2", "type": "recordLoop", "bar": 2, "durationBars": 1, "source": "Guitar", "loop": "L2" },
+        { "id": "record-3", "type": "recordLoop", "bar": 3, "durationBars": 1, "source": "Guitar", "loop": "L3" },
+        { "id": "record-4", "type": "recordLoop", "bar": 4, "durationBars": 1, "source": "Guitar", "loop": "L4" },
+        { "id": "record-5", "type": "recordLoop", "bar": 5, "durationBars": 1, "source": "Guitar", "loop": "L5" },
+        { "id": "record-6", "type": "recordLoop", "bar": 6, "durationBars": 1, "source": "Guitar", "loop": "L6" },
+        { "id": "record-7", "type": "recordLoop", "bar": 7, "durationBars": 1, "source": "Guitar", "loop": "L7" },
+        { "id": "record-8", "type": "recordLoop", "bar": 8, "durationBars": 1, "source": "Guitar", "loop": "L8" },
+        { "id": "record-9", "type": "recordLoop", "bar": 9, "durationBars": 1, "source": "Guitar", "loop": "L9" },
+        { "id": "record-10", "type": "recordLoop", "bar": 10, "durationBars": 1, "source": "Guitar", "loop": "L10" },
+        { "id": "record-11", "type": "recordLoop", "bar": 11, "durationBars": 1, "source": "Guitar", "loop": "L11" },
+        { "id": "record-12", "type": "recordLoop", "bar": 12, "durationBars": 1, "source": "Guitar", "loop": "L12" },
+        { "id": "record-13", "type": "recordLoop", "bar": 13, "durationBars": 1, "source": "Guitar", "loop": "L13" },
+        { "id": "play-1", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L1" },
+        { "id": "play-2", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L2" },
+        { "id": "play-3", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L3" },
+        { "id": "play-4", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L4" },
+        { "id": "play-5", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L5" },
+        { "id": "play-6", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L6" },
+        { "id": "play-7", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L7" },
+        { "id": "play-8", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L8" },
+        { "id": "play-9", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L9" },
+        { "id": "play-10", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L10" },
+        { "id": "play-11", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L11" },
+        { "id": "play-12", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L12" },
+        { "id": "play-13", "type": "playLoop", "bar": 14, "durationBars": 1, "source": "Guitar", "loop": "L13" }
+      ] }],
+      "arrangement": ["part"],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

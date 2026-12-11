@@ -1,0 +1,21 @@
+{
+  "expectedErrorCodes": ["record.conflict"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Record Conflict",
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [{ "alias": "Guitar", "type": "audio", "loops": ["Guitar A", "Guitar B"] }],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 3, "actions": [
+        { "id": "record-a", "type": "recordLoop", "bar": 1, "durationBars": 2, "source": "Guitar", "loop": "Guitar A" },
+        { "id": "record-b", "type": "recordLoop", "bar": 2, "durationBars": 2, "source": "Guitar", "loop": "Guitar B" }
+      ] }],
+      "arrangement": ["part"],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

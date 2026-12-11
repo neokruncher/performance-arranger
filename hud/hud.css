@@ -1,0 +1,1380 @@
+:root {
+  color-scheme: dark;
+  --bg: #080a0d;
+  --panel: #11151b;
+  --panel-raised: #171c24;
+  --line: #2b323d;
+  --text: #f5f7fa;
+  --muted: #8994a3;
+  --red: #ff3d4f;
+  --green: #55e57b;
+  --amber: #ffbf3c;
+  --blue: #4aa8ff;
+  --grey: #7d8794;
+  --magenta: #f052d0;
+  --radius: 18px;
+  /* Maintainer, 2026-09-25/30: a Source lane's label is its mute button and names
+     its track over its Source, so the column fits `DISCO GUITAR` in a cell. */
+  --lane-label-w: 132px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 720px;
+  min-height: 640px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  padding: clamp(14px, 1.8vw, 34px);
+  background:
+    radial-gradient(circle at 92% 3%, rgb(74 168 255 / 10%), transparent 30%),
+    radial-gradient(circle at 5% 95%, rgb(240 82 208 / 7%), transparent 32%),
+    var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+.hud {
+  width: min(100%, 1800px);
+  /* S3R walk: the HUD is one screen; the song map takes what is left and its
+     lanes shrink to fit (hud.js LAYOUT_ROW_SIZES), so every track is seen. */
+  height: calc(100vh - clamp(28px, 3.6vw, 68px));
+  min-height: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.1vw, 18px);
+}
+
+/* HP5 (maintainer, 2026-09-17): "at transport align with the left of yellow status
+   box". Not matched by eye — the header and the top row are rows of ONE grid
+   and each subgrids its columns, so the transport and the status cell are in
+   the same column by construction. The four columns are the top row's own:
+   action panel · beat square · status · monitor rail. */
+.head-stack {
+  display: grid;
+  grid-template-columns: minmax(280px, 2fr) auto minmax(300px, 3fr) auto;
+  gap: clamp(10px, 1.1vw, 18px);
+}
+
+.head-stack > .show-header,
+.head-stack > .top-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.show-header {
+  align-items: center;
+}
+
+.show-header > .title-line { grid-column: 1; }
+.show-header > .song-stack { grid-column: 2; }
+.show-header > .header-transport { grid-column: 3; }
+.show-header > .connection { grid-column: 4; }
+
+/* HP5: `1 of 8` over the current Song's follow action, in the column above the
+   flashing beat square. The count left the title line for here (the maintainer's
+   diagram), and it is words rather than `1/8` so it cannot be read as a time
+   signature or an eighth note (maintainer, 2026-09-17). */
+.song-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.song-follow {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: clamp(9px, 0.68vw, 12px);
+  font-weight: 850;
+  letter-spacing: 0.07em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Item 1 (maintainer, 2026-09-16): the Song count rides the title instead of an
+   eyebrow row above it — small, muted and on the baseline, tabular like the
+   beat square's 12/12. The maintainer chose this over `· 1 OF 1`, `(1 OF 1)` and a
+   full-size form. */
+.title-line {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 0.7vw, 12px);
+  min-width: 0;
+}
+
+.song-count {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eyebrow,
+h1,
+h2,
+h3,
+.cell-label,
+.status-primary,
+.beat-mode,
+.connection,
+.controls button {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* Only the status kicker wears this now — item 1 deleted the header eyebrow. */
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: clamp(10px, 0.7vw, 12px);
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 46px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* ── F8a top row: verbal cue · beat lamp · part progress · up next ────── */
+/* F12e: action · beat · status · secondary controls, left to right — the
+   two things you touch sit at opposite ends; the song strip takes the rest
+   of the screen. Below 1024 px the row wraps to two rows. */
+.top-row {
+  display: grid;
+  /* PF6: panel · beat square (double size) · controls; the status lines sit
+     below in their own row. S2e: the monitor rail is a fourth, narrow,
+     full-height cell along the right edge. */
+  grid-template-columns: minmax(280px, 2fr) auto minmax(300px, 3fr) auto;
+  gap: clamp(10px, 1.1vw, 18px);
+  align-items: stretch;
+}
+
+/* ── S2e monitor rail: MIDI radios · AUDIO toggles + ALL, 3x2 each ── */
+.cell.monitor-rail {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(8px, 0.8vw, 12px);
+  padding: clamp(8px, 0.8vw, 12px) clamp(10px, 1vw, 14px);
+}
+
+.monitor-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* HP1: the cells take the rest of the column's height, which is what made
+   them taller as well as thinner — the height came from dropping a row, not
+   from the controls row, which stays the thin orientation strip item 1 made. */
+.monitor-column .monitor-cells {
+  flex: 1 1 auto;
+}
+
+.cell-label.monitor-column-label {
+  text-align: center;
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Item 1 (maintainer, 2026-09-16): two across rather than one column. Seven stacked
+   MIDI cells were what pinned the whole row at 255px — the rail, not the cue
+   panel, was the floor. HP1 (maintainer, 2026-09-17,
+   `~/Desktop/hud-mockups/rail2-1-side-3across.png`): three across, two rows,
+   in each group. 444px of rail became 264px and the status cell gained it. */
+.monitor-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 2px;
+}
+
+.monitor-cell {
+  min-width: 0;
+  min-height: 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 1px 4px;
+  min-width: clamp(30px, 1.9vw, 36px);
+  border: 1px solid #3d4654;
+  border-radius: 7px;
+  background: #202630;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.05;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.monitor-track {
+  font-size: clamp(9px, 0.6vw, 11px);
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* HP1: ALL spans the two cells after the last audio Source, so both groups
+   read as a clean 3x2 and the word fits without the rail growing. */
+.monitor-all {
+  grid-column: span 2;
+  font-size: clamp(9px, 0.66vw, 11px);
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+.monitor-cell:hover,
+.monitor-cell:focus-visible {
+  border-color: var(--amber);
+  outline: none;
+  background: #2a313d;
+}
+
+/* Pressed is the runtime's state: the blue monitoring tone. */
+.monitor-cell[aria-pressed="true"],
+.monitor-cell[aria-checked="true"] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 26%, #202630);
+}
+
+.monitor-cell[data-pending="true"] {
+  transform: translateY(1px);
+  background: color-mix(in srgb, var(--amber) 19%, #202630);
+}
+
+.monitor-cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+/* S2f: lit-but-locked — the plan holds this Source open; the rail cannot
+   close it. The pressed tone at full strength, with no tap affordance. */
+.monitor-cell[data-locked="true"]:disabled {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 26%, #202630);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.monitor-cell[data-pending="true"]:disabled {
+  cursor: progress;
+}
+
+/* `.beat-cell` used to declare `min-width: clamp(300px, 24vw, 380px)` here and
+   it never took effect: `.cell { min-width: 0 }` below has equal specificity
+   and comes later, so it won. Harmless while the numeral was 168px and set the
+   width by itself; with item 1's smaller numeral the square collapsed to a
+   sliver. Scoped to `.cell.beat-cell` so it actually applies. */
+.cell.beat-cell {
+  min-width: clamp(104px, 7.5vw, 148px);
+}
+
+/* Item 1 (maintainer, 2026-09-16): the transport is ONE line, always. It shrinks
+   to fit rather than wrapping to a second row — measured to hold at 1512
+   (laptop) as well as 1920, which is what sets the button size. */
+.header-transport {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.6vw, 10px);
+}
+
+.header-transport .connection {
+  flex: 0 0 auto;
+}
+
+.header-transport .controls {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(4px, 0.4vw, 7px);
+}
+
+.header-transport .controls button {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: clamp(9px, 0.68vw, 13px);
+  padding: 6px clamp(4px, 0.5vw, 12px);
+}
+
+.header-transport .controls button.glyph {
+  padding: 6px clamp(4px, 0.38vw, 9px);
+}
+
+.header-transport .controls button.glyph svg {
+  width: clamp(13px, 1vw, 18px);
+  height: auto;
+}
+
+/* HP2: Restart Set clears every take and fires only on a 500 ms hold, so it
+   wears the same fill the action panel's Stop and a set-list jump wear — the
+   performer can see the press being counted, and see it drain if they let go.
+   hud.js drives --hold-progress per frame through setHoldProgress. */
+.header-transport .controls button[data-hold="true"] {
+  --hold-progress: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.header-transport .controls button[data-hold="true"]::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: calc(var(--hold-progress) * 100%);
+  background: rgb(255 61 79 / 42%);
+  pointer-events: none;
+  content: "";
+}
+
+.header-transport .controls button[data-hold="true"][data-holding="true"] {
+  border-color: color-mix(in srgb, var(--red) 70%, white);
+}
+
+.header-transport .controls button[data-hold="true"][data-fired="true"] {
+  border-color: var(--red);
+  filter: brightness(1.7);
+}
+
+/* A control that cannot act keeps its geometry and shows nothing, so no other
+   control moves mid-show (maintainer, 2026-09-16, over letting the line reflow).
+   hud.js drives this class; `visibility: hidden` also takes it out of the
+   accessibility tree and out of the tab order. */
+.header-transport .controls button.reserved {
+  visibility: hidden;
+}
+
+/* Item 1 (maintainer, 2026-09-16): 148px -> 104px. The row orients the performer;
+   the height it gives up goes to the song map, where the tracks are. */
+.cell {
+  min-width: 0;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: clamp(6px, 0.45vw, 9px) clamp(10px, 1.1vw, 16px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.cell-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 800;
+}
+
+/* The stage (top row + song layout) is tapped like a button: no text
+   selection, no tap highlight, no double-tap zoom, and the action panel
+   presses visibly. */
+.top-row,
+[data-testid="song-layout"],
+.controls button {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.cue-panel {
+  cursor: pointer;
+  transition: transform 140ms ease-out, filter 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.cue-panel:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tone) 70%, white);
+  outline-offset: 2px;
+}
+
+/* V1: the busy state was computed and published as aria-disabled but never
+   drawn, so a performer pressing RESET saw a button at full brightness and no
+   way to tell a registered tap from a dead one (2026-09-06). stageTap already
+   refuses while busy; this is what says so. */
+.cue-panel[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cue-panel[aria-disabled="true"]:hover {
+  filter: none;
+}
+
+.cue-panel[data-pressed="true"] {
+  transform: scale(0.985);
+  filter: brightness(1.35);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 70%, white);
+  transition-duration: 40ms;
+}
+
+.cue-panel {
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--tone) 13%, transparent), transparent 50%),
+    var(--panel);
+  text-align: center;
+}
+
+.cue-panel::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--tone);
+  content: "";
+}
+
+.cue-panel {
+  justify-content: center;
+}
+
+/* F12d: the one status area — kicker · primary · secondary. */
+.status-cell {
+  --tone: var(--grey);
+  position: relative;
+  justify-content: center;
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--tone) 13%, transparent), transparent 50%),
+    var(--panel);
+}
+
+.status-cell .eyebrow {
+  color: var(--tone);
+}
+
+.status-primary {
+  margin: 1px 0 0;
+  font-size: clamp(18px, 1.8vw, 32px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.status-secondary {
+  min-height: 1.25em;
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: clamp(10px, 0.72vw, 13px);
+  font-weight: 800;
+}
+
+/* Maintainer, 2026-09-20: the prepare cell. A run-up fill sweeps the tone across
+   the cell and completes on the downbeat of the thing you are preparing for;
+   a take that is running flashes it. The CUE you wrote leads the cell in its
+   own colour and keeps full contrast when a far-off action is dimmed. */
+.status-cell {
+  overflow: hidden;
+}
+
+/* A cell that is preparing you for something is washed in its tone from edge
+   to edge — light red, light blue — and the fill takes it the rest of the
+   way. The diagonal gradient stays for the states that are not a run-up. */
+.status-cell[data-tone="imminent"],
+.status-cell[data-tone="recording"],
+.status-cell[data-tone="monitoring"] {
+  border-color: color-mix(in srgb, var(--tone) 60%, var(--line));
+  background: color-mix(in srgb, var(--tone) 17%, var(--panel));
+}
+
+.status-cell::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 0;
+  width: calc(var(--prepare-fill, 0) * 100%);
+  background: color-mix(in srgb, var(--tone) 42%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.status-cell > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes prepare-flash {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+.status-cell[data-flash="true"]::before {
+  animation: prepare-flash 380ms steps(1, end) infinite alternate;
+}
+
+/* A record still bars away is present but quiet — it must not compete with
+   the take you are actually playing. The cue line is exempt. */
+.status-cell[data-dim="true"] .status-kicker,
+.status-cell[data-dim="true"] .status-primary {
+  opacity: 0.5;
+}
+
+.status-cue {
+  margin: 0 0 4px;
+  color: var(--amber);
+  font-size: clamp(13px, 1.05vw, 19px);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* F12b: the action panel's face — START / STOP / CONTINUE / RESET — is the
+   biggest word on the panel; the cue text under it is the state message. */
+.action-face {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 42px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+/* S4e: a two-word face (RESTART SONG) sets on two lines; hud.js
+   fitActionFace then shrinks any face until it fits the tile. */
+.action-face[data-words="2"] {
+  width: min-content;
+  line-height: 0.95;
+}
+
+.cue-panel[data-face="start"] .action-face {
+  color: var(--green);
+}
+
+.cue-panel[data-face="stop"] .action-face {
+  color: var(--red);
+}
+
+.cue-panel[data-face="stop"] .action-face::after,
+.cue-panel[data-face="restart-set"] .action-face::after {
+  content: " · HOLD";
+  font-size: 0.42em;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+/* Maintainer, 2026-09-21: Restart Set on the stage says it needs the hold, exactly
+   as Stop does — it throws away every recorded take, and a panel you can fire
+   by brushing it is the wrong place for that. */
+.cue-panel[data-face="restart-set"] .action-face {
+  color: var(--amber);
+}
+
+.cue-panel[data-face="continue"] .action-face {
+  color: var(--amber);
+}
+
+/* Hold-to-stop fill: --hold-progress (0..1, driven per frame from JS) fills
+   the panel from the left edge in record red, behind the text. */
+.cue-panel {
+  --hold-progress: 0;
+  isolation: isolate;
+}
+
+.cue-panel::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: calc(var(--hold-progress) * 100%);
+  background: rgb(255 61 79 / 38%);
+  pointer-events: none;
+  content: "";
+}
+
+.cue-panel[data-holding="true"] {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--red) 70%, white);
+}
+
+.cue-panel[data-fired="true"] {
+  filter: brightness(1.7);
+  box-shadow: inset 0 0 0 4px var(--red);
+  transition-duration: 40ms;
+}
+
+/* F12c visual metronome: the WHOLE square flashes bright red on every beat
+   of the interpolated clock — hard attack (the class flip, no transition
+   in), fast decay (180 ms transition out), the downbeat brighter with a
+   white inset ring and white text. Between beats the square keeps its
+   mode tint (off / ready / play / rec) so a capture is visibly red even
+   between flashes. */
+.beat-cell {
+  --mode: var(--grey);
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background: color-mix(in srgb, var(--mode) 10%, var(--panel));
+  border-color: color-mix(in srgb, var(--mode) 45%, var(--line));
+  transition: background 180ms ease-out, box-shadow 180ms ease-out, color 180ms ease-out;
+}
+
+.beat-cell[data-mode="rec"] { --mode: var(--red); }
+.beat-cell[data-mode="ready"] { --mode: var(--amber); }
+.beat-cell[data-mode="play"] { --mode: var(--green); }
+
+.beat-cell.on {
+  background: #ff2d2d;
+  border-color: #ff2d2d;
+  box-shadow: 0 0 28px 6px rgb(255 45 45 / 45%);
+  transition: none;
+}
+
+.beat-cell.on .cell-label,
+.beat-cell.on .beat-count,
+.beat-cell.on .beat-mode,
+.beat-cell.on .beat-countdown {
+  color: #2a0000;
+}
+
+/* S4d (maintainer, 2026-09-14): beat 1 changes colour — blue, not the beat red —
+   and holds a blue tint for the whole beat, so the downbeat is visible from
+   across the room even after the flash decays. */
+.beat-cell.beat-one {
+  background: color-mix(in srgb, var(--blue) 32%, var(--panel));
+  border-color: var(--blue);
+}
+
+.beat-cell.on.downbeat {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 6px #fff, 0 0 40px 10px rgb(74 168 255 / 60%);
+}
+
+.beat-cell.on.downbeat .cell-label,
+.beat-cell.on.downbeat .beat-count,
+.beat-cell.on.downbeat .bar-count,
+.beat-cell.on.downbeat .beat-mode,
+.beat-cell.on.downbeat .beat-countdown {
+  color: #fff;
+}
+
+/* Big beat-locked countdown numeral in the square's centre: amber during
+   show count-in, record red during a capture lead-in bar. */
+.beat-cell .beat-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: clamp(56px, 6vw, 104px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+  pointer-events: none;
+}
+
+.beat-cell .beat-countdown[hidden] {
+  display: none;
+}
+
+.beat-cell .beat-countdown[data-tone="rec"] {
+  color: var(--red);
+}
+
+/* S4d: the beat is the square's big numeral; the Part's bar fraction sits
+   small beneath it. */
+.beat-count {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--text);
+  font-size: clamp(34px, 2.8vw, 54px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nothing positioned: a quiet dash, not a white bar the size of a numeral. */
+.beat-count[data-empty="true"] {
+  color: var(--muted);
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+/* HP2 (maintainer, 2026-09-17): the tempo and meter as one small line under the bar
+   count, in place of their own box in the header. "Just need small indicator
+   as not monitored much." */
+.beat-tempo {
+  color: var(--muted);
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bar-count {
+  color: var(--muted);
+  font-size: clamp(13px, 0.9vw, 17px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.beat-cell.on .bar-count {
+  color: #2a0000;
+}
+
+.beat-mode {
+  min-height: 1.2em;
+  color: var(--mode);
+  font-size: clamp(10px, 0.85vw, 13px);
+  font-weight: 800;
+}
+
+/* ── F8a read-only mini of the editor's Full Song Layout ──────────────── */
+.song-layout {
+  /* F12e: the strip fills everything under the top row. */
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+  padding: clamp(10px, 1.2vw, 16px) clamp(14px, 1.6vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.song-layout[hidden] {
+  display: none;
+}
+
+
+
+.layout-grid {
+  /* S3R walk (maintainer, 2026-09-11): hud.js sizes each row (LAYOUT_ROW_SIZES):
+     the lanes grow to twice the thin rows and shrink alike to fit.
+     Item 1 (maintainer, 2026-09-16): the lanes are far taller than S3R's 22px thin /
+     44px lane, because the status row and then the whole controls row gave up
+     their height to this block. They are CAPPED, though: filling the block
+     unconditionally gave a one-Source Song a single 459px slab. A lane stops
+     at `--layout-lane-max` and a thin row at `--layout-thin`; under pressure
+     both shrink alike toward their 10px floor, which is what keeps every track
+     visible at ten Sources. A sparse Song therefore leaves space under its
+     last lane, which is the trade the maintainer chose over the slab. */
+  --layout-thin: clamp(14px, 2.6vh, 30px);
+  /* Maintainer, 2026-09-17: "cap teh lanes at 2x the current full rig" -- the full
+     rig (ten Sources plus Assets) draws 51px lanes at 1080 and 45px at 982, so
+     the ceiling is twice that. A Song with a few Sources gets noticeably
+     bigger bars than the full rig and no more. */
+  --layout-lane-max: clamp(28px, 9.4vh, 102px);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--lane-label-w) minmax(0, 1fr);
+  row-gap: 6px;
+  align-content: start;
+  overflow: hidden;
+}
+
+.layout-row-label {
+  align-self: center;
+  padding-right: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Maintainer, 2026-09-25/30 (candidate A): the whole label cell is the lane's
+   mute. The track (`M5`) over the Source's name; muted, the cell goes amber,
+   the line reads `M5 · MUTED` and the lane's blocks go grey. */
+.layout-row-label.lane-label {
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 8px 0 0;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lane-label .lane-meta {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.lane-label .lane-meta:empty {
+  display: none;
+}
+
+.lane-label .lane-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lane-label[aria-pressed="true"] {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 19%, #202630);
+}
+
+.lane-label[aria-pressed="true"] .lane-meta {
+  color: var(--amber);
+}
+
+.lane-label:disabled {
+  cursor: default;
+}
+
+.lane-label[data-pending="true"] {
+  opacity: 0.6;
+}
+
+.layout-track.lane-muted .layout-block {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+
+.layout-track {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-raised);
+}
+
+.layout-track.layout-thin .layout-block {
+  inset-block: 1px;
+  font-size: 9px;
+}
+
+.layout-track.layout-ruler {
+  border: none;
+  background: transparent;
+}
+
+.layout-ruler span {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  transform: translateX(2px);
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.layout-block {
+  position: absolute;
+  inset-block: 2px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.layout-block.part {
+  background: color-mix(in srgb, var(--blue) 14%, var(--panel-raised));
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
+  color: var(--text);
+}
+
+.layout-block.click {
+  background: color-mix(in srgb, var(--amber) 16%, var(--panel-raised));
+  border-color: color-mix(in srgb, var(--amber) 50%, var(--line));
+  color: var(--amber);
+}
+
+/* Maintainer, 2026-09-20: a record block is primary red and a play block primary
+   green, the same two colours the editor's REC and PLAY chips and blocks
+   wear, so one Song reads the same on both screens. A continuation is still
+   the dim, dash-led variant — it has to stay tellable from the PLAY that
+   started it. */
+.layout-block.record {
+  background: var(--red);
+  border-color: var(--red);
+  color: #12151a;
+}
+
+.layout-block.play {
+  background: var(--green);
+  border-color: var(--green);
+  color: #12151a;
+}
+
+/* Series OD (maintainer, 2026-09-30): an OVERDUB block is the play green under a
+   red hatch, as in the editor — the loop plays and takes notes at once. */
+.layout-block.overdub {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--red) 70%, transparent) 6px 9px),
+    var(--green);
+  border-color: var(--red);
+  color: #12151a;
+}
+
+.layout-block.play.continued {
+  background: color-mix(in srgb, var(--green) 7%, var(--panel-raised));
+  border-color: color-mix(in srgb, var(--green) 30%, var(--line));
+  border-left-style: dashed;
+  color: color-mix(in srgb, var(--green) 65%, var(--muted));
+}
+
+.layout-block.asset {
+  background: color-mix(in srgb, var(--blue) 18%, var(--panel-raised));
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.playhead {
+  position: absolute;
+  inset-block: 0;
+  z-index: 5;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 10px 1px rgb(255 255 255 / 55%);
+  pointer-events: none;
+}
+
+.playhead[hidden] {
+  display: none;
+}
+
+.layout-caption {
+  margin: 8px 0 0;
+  min-height: 1.2em;
+  color: var(--muted);
+  font-size: clamp(12px, 1vw, 15px);
+  font-variant-numeric: tabular-nums;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.connection span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+
+.connection[data-connected="true"] {
+  color: var(--green);
+}
+
+.connection[data-connected="true"] span {
+  background: var(--green);
+  box-shadow: 0 0 12px rgb(85 229 123 / 55%);
+}
+
+.controls {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+/* F12e: compact secondary controls, two columns in the top-row cell. */
+.controls.compact {
+  /* PF6: eight controls, enlarged, two rows of four. S4e: no fixed column
+     minimum — at 1024 wide 4 × 112 px pushed Pause over the monitor rail;
+     labels wrap instead, and three of the four in a row are glyphs. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 43px;
+  padding: 8px 10px;
+  border: 1px solid #3d4654;
+  border-radius: 9px;
+  background: #202630;
+  color: var(--text);
+  font-size: clamp(10px, 0.75vw, 13px);
+  font-weight: 850;
+  cursor: pointer;
+}
+
+/* S4e: a label wider than its button wraps at the space (HOLD / SECTION)
+   instead of running past the edge. */
+.controls.compact button {
+  min-height: 52px;
+  padding: 8px 10px;
+  font-size: clamp(12px, 1vw, 17px);
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+
+.controls button.glyph {
+  display: grid;
+  place-items: center;
+}
+
+.controls button.glyph svg {
+  width: clamp(22px, 1.8vw, 30px);
+  height: clamp(22px, 1.8vw, 30px);
+  fill: currentColor;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+  border-color: var(--amber);
+  outline: none;
+  background: #2a313d;
+}
+
+.controls button:active,
+.controls button[data-pending="true"] {
+  transform: translateY(1px);
+  background: color-mix(in srgb, var(--amber) 19%, #202630);
+}
+
+/* Unavailable is not busy: a disabled control must not show the wait cursor.
+   On 2026-09-02 Continue at the end of the last song went Complete instantly,
+   but hovering the now-unavailable button showed macOS's spinning busy cursor
+   and read as a hang. Only an in-flight press is busy. */
+.controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.controls button[data-pending="true"]:disabled {
+  cursor: progress;
+}
+
+.controls .primary {
+  border-color: color-mix(in srgb, var(--green) 55%, #3d4654);
+}
+
+.controls .edit-show {
+  border-color: color-mix(in srgb, var(--blue) 65%, #3d4654);
+  color: var(--blue);
+}
+
+.tone-recording,
+.tone-imminent {
+  --tone: var(--red);
+}
+
+.tone-playing {
+  --tone: var(--green);
+}
+
+.tone-queued,
+.tone-warning {
+  --tone: var(--amber);
+}
+
+.tone-monitoring {
+  --tone: var(--blue);
+}
+
+.tone-stopped,
+.tone-unavailable {
+  --tone: var(--grey);
+}
+
+.tone-override {
+  --tone: var(--magenta);
+}
+
+.tone-error {
+  --tone: var(--red);
+}
+
+/* F12h: the set list under the song strip. */
+.set-list {
+  padding: clamp(8px, 1vw, 14px) clamp(14px, 1.6vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.set-list[hidden] {
+  display: none;
+}
+
+.set-list summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.set-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.set-list-name {
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 850;
+}
+
+/* HP5 (maintainer, 2026-09-17): "add to right until 8 then create second row, then
+   start reducing to fit on two rows". `--set-columns` is written by hud.js as
+   max(8, ceil(songs / 2)), so eight is the widest a card ever gets, nine songs
+   start a second row, and past sixteen the cards narrow rather than spilling
+   onto a third. A card the performer cannot see is the thing to avoid — the
+   same rule as the song map's lanes. */
+.set-list-rows {
+  display: grid;
+  grid-template-columns: repeat(var(--set-columns, 8), minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* HP5: one line of text — the number and the name, nothing else. The BPM is
+   already in the beat square and the follow action moved to the header, so
+   neither earns a line here; the name takes the whole card and the full one is
+   the tooltip, because a narrow card truncates. */
+.set-row {
+  --hold-progress: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "index name";
+  align-items: center;
+  column-gap: 8px;
+  min-height: 30px;
+  padding: 5px 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-raised);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.set-row::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: calc(var(--hold-progress) * 100%);
+  background: rgb(255 61 79 / 38%);
+  pointer-events: none;
+  content: "";
+}
+
+.set-row[data-current="true"] {
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+
+.set-row[data-next="true"] {
+  border-color: color-mix(in srgb, var(--blue) 60%, var(--line));
+}
+
+.set-row[data-holding="true"] {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--red) 70%, white);
+}
+
+.set-row[data-fired="true"] {
+  filter: brightness(1.6);
+}
+
+.set-row:focus-visible {
+  outline: 2px solid var(--amber);
+}
+
+.set-row-index {
+  grid-area: index;
+  color: var(--muted);
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 900;
+}
+
+.set-row[data-current="true"] .set-row-index {
+  color: var(--amber);
+}
+
+.set-row-name {
+  grid-area: name;
+  overflow: hidden;
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* F12d: transient toast — errors and warnings only, floated above the
+   controls, cleared after a few seconds. */
+.runtime-message {
+  --tone: var(--red);
+  position: fixed;
+  left: 50%;
+  bottom: clamp(88px, 12vh, 140px);
+  z-index: 5;
+  max-width: min(70vw, 900px);
+  padding: 13px 18px;
+  border: 1px solid var(--tone);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 18%, var(--panel));
+  color: var(--tone);
+  font-weight: 800;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+  transform: translateX(-50%);
+}
+
+.runtime-message.tone-error,
+.status-cell.tone-error {
+  animation: warning-flash 800ms steps(2, end) infinite;
+}
+
+@keyframes warning-flash {
+  50% {
+    background-color: rgb(255 61 79 / 25%);
+    box-shadow: inset 0 0 0 2px var(--red), 0 0 32px rgb(255 61 79 / 14%);
+  }
+}
+
+@media (max-width: 1120px) {
+  body {
+    padding: 12px;
+  }
+
+  .hud {
+    min-height: calc(100vh - 24px);
+    gap: 10px;
+  }
+
+}
+
+@media (max-width: 1023px) {
+  .top-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .monitor-rail {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-height: 900px) {
+  body {
+    padding: 12px;
+  }
+
+  .hud {
+    min-height: calc(100vh - 24px);
+    gap: 7px;
+  }
+
+  .cell {
+    min-height: 82px;
+    padding: 6px 10px;
+  }
+
+  .song-layout {
+    min-height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* C11 F3: never present stale state as live */
+.stale-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(10, 10, 14, 0.82);
+  backdrop-filter: blur(2px);
+  text-align: center;
+}
+.stale-overlay[hidden] { display: none; }
+.stale-overlay .stale-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #ffb454;
+}
+.stale-overlay .stale-text {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #e8e8ee;
+}

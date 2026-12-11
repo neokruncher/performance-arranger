@@ -1,0 +1,17 @@
+[
+  { "beat": 4, "kind": "recordStart", "track": "ARR-Guitar-V1", "slot": 1 },
+  { "beat": 20, "kind": "recordComplete", "track": "ARR-Guitar-V1", "slot": 1 },
+  { "beat": 20, "kind": "recordStart", "track": "ARR-Synth-V1", "slot": 1 },
+  { "beat": 52, "kind": "recordComplete", "track": "ARR-Synth-V1", "slot": 1 },
+  { "beat": 52, "kind": "clipStart", "track": "ARR-Asset-Drums", "slot": 0 },
+  { "beat": 84, "kind": "trackStop", "track": "ARR-Asset-Drums", "slot": 1 },
+  { "beat": 84, "kind": "recordStart", "track": "ARR-Guitar-V2", "slot": 2 },
+  { "beat": 84, "kind": "trackStop", "track": "ARR-Guitar-V1", "slot": 0 },
+  { "beat": 84, "kind": "trackStop", "track": "ARR-Synth-V1", "slot": 0 },
+  { "beat": 116, "kind": "recordComplete", "track": "ARR-Guitar-V2", "slot": 2 },
+  { "beat": 136, "kind": "clipStart", "track": "ARR-Guitar-V1", "slot": 1 },
+  { "beat": 136, "kind": "clipStart", "track": "ARR-Synth-V1", "slot": 1 },
+  { "beat": 200, "kind": "trackStop", "track": "ARR-Guitar-V1", "slot": 0 },
+  { "beat": 200, "kind": "trackStop", "track": "ARR-Guitar-V2", "slot": 0 },
+  { "beat": 200, "kind": "trackStop", "track": "ARR-Synth-V1", "slot": 0 }
+]

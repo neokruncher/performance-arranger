@@ -1,0 +1,32 @@
+node_modules/
+__pycache__/
+*.pyc
+
+# The production device is built from source (`npm run build:device`) and
+# ships only in Releases. The native harness device is frozen by Max, so it
+# is tracked; only the maintainer commits it. Other outputs are disposable.
+device/Arranger.amxd
+device/build/*
+!device/build/Arranger-test.amxd
+harness/out/
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Editor and OS noise
+.DS_Store
+*.swp
+*.tmp
+.playwright-mcp/
+
+# Takes recorded while trying a template (per machine)
+template/Samples/Recorded/
+
+# Per-machine additions to the repository rules
+AGENTS.local.md
+CLAUDE.local.md
+
+# The maintainer's own list of words that must not be published
+.private-terms

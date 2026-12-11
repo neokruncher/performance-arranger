@@ -1,0 +1,929 @@
+{
+  "song": {
+    "id": "northern-lights",
+    "name": "Northern Lights",
+    "bpm": 118,
+    "timeSig": {
+      "num": 4,
+      "den": 4
+    },
+    "captureMetronome": "firstRecord",
+    "sources": [
+      {
+        "alias": "Guitar",
+        "type": "audio",
+        "loops": [
+          "Guitar A",
+          "Guitar B"
+        ]
+      },
+      {
+        "alias": "Synth",
+        "type": "midi",
+        "loops": [
+          "Synth A"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "alias": "Drums",
+        "kind": "clip",
+        "quantization": "bar"
+      }
+    ],
+    "transition": {
+      "mode": "autoAfterPart",
+      "partId": "outro"
+    },
+    "totalBars": 52
+  },
+  "voiceMap": {
+    "Guitar": {
+      "Guitar A": {
+        "voice": 1,
+        "slot": 1
+      },
+      "Guitar B": {
+        "voice": 2,
+        "slot": 2
+      }
+    },
+    "Synth": {
+      "Synth A": {
+        "voice": 1,
+        "slot": 1
+      }
+    }
+  },
+  "scratchBySource": {
+    "Guitar": null,
+    "Synth": null
+  },
+  "parts": [
+    {
+      "id": "intro",
+      "occurrence": 1,
+      "bars": 4,
+      "startBar": 1,
+      "events": [
+        {
+          "actionId": "intro-guitar-a",
+          "kind": "recordLoop",
+          "partId": "intro",
+          "occurrence": 1,
+          "songBar": 1,
+          "bar": 1,
+          "durationBars": 4,
+          "source": "Guitar",
+          "loop": "Guitar A",
+          "quantization": "bar",
+          "warningBars": 1,
+          "onFinish": "play",
+          "voice": 1,
+          "slot": 1
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      }
+    },
+    {
+      "id": "verse-1",
+      "occurrence": 1,
+      "bars": 8,
+      "startBar": 5,
+      "events": [
+        {
+          "actionId": "verse-1-guitar-a",
+          "kind": "playLoop",
+          "partId": "verse-1",
+          "occurrence": 1,
+          "songBar": 5,
+          "bar": 1,
+          "durationBars": 8,
+          "source": "Guitar",
+          "loop": "Guitar A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "variantKey": null,
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "verse-1-synth-a",
+          "kind": "recordLoop",
+          "partId": "verse-1",
+          "occurrence": 1,
+          "songBar": 5,
+          "bar": 1,
+          "durationBars": 8,
+          "source": "Synth",
+          "loop": "Synth A",
+          "quantization": "bar",
+          "warningBars": 1,
+          "onFinish": "play",
+          "voice": 1,
+          "slot": 1
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": [
+              "Guitar A"
+            ]
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      }
+    },
+    {
+      "id": "chorus",
+      "occurrence": 1,
+      "bars": 8,
+      "startBar": 13,
+      "events": [
+        {
+          "actionId": "chorus-guitar-a",
+          "kind": "playLoop",
+          "partId": "chorus",
+          "occurrence": 1,
+          "songBar": 13,
+          "bar": 1,
+          "durationBars": 8,
+          "source": "Guitar",
+          "loop": "Guitar A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "variantKey": null,
+          "joined": true,
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "chorus-synth-a",
+          "kind": "playLoop",
+          "partId": "chorus",
+          "occurrence": 1,
+          "songBar": 13,
+          "bar": 1,
+          "durationBars": 8,
+          "source": "Synth",
+          "loop": "Synth A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "variantKey": null,
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "chorus-drums",
+          "kind": "launchClip",
+          "partId": "chorus",
+          "occurrence": 1,
+          "songBar": 13,
+          "bar": 1,
+          "durationBars": 8,
+          "asset": "Drums",
+          "quantization": "bar",
+          "warningBars": 0
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": [
+              "Guitar A"
+            ]
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": [
+              "Guitar A"
+            ]
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": [
+              "Synth A"
+            ]
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": true
+          }
+        },
+        "params": {},
+        "devices": {}
+      }
+    },
+    {
+      "id": "verse-2",
+      "occurrence": 1,
+      "bars": 8,
+      "startBar": 21,
+      "events": [
+        {
+          "actionId": "chorus-guitar-a:finite-stop",
+          "kind": "stopLoop",
+          "partId": "verse-2",
+          "occurrence": 1,
+          "songBar": 21,
+          "bar": 1,
+          "source": "Guitar",
+          "loop": "Guitar A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finitePlaybackStop",
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "chorus-synth-a:finite-stop",
+          "kind": "stopLoop",
+          "partId": "verse-2",
+          "occurrence": 1,
+          "songBar": 21,
+          "bar": 1,
+          "source": "Synth",
+          "loop": "Synth A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finitePlaybackStop",
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "chorus-drums:finite-stop",
+          "kind": "stopAsset",
+          "partId": "verse-2",
+          "occurrence": 1,
+          "songBar": 21,
+          "bar": 1,
+          "asset": "Drums",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finiteAssetStop"
+        },
+        {
+          "actionId": "verse-2-guitar-b",
+          "kind": "recordLoop",
+          "partId": "verse-2",
+          "occurrence": 1,
+          "songBar": 21,
+          "bar": 1,
+          "durationBars": 8,
+          "source": "Guitar",
+          "loop": "Guitar B",
+          "quantization": "bar",
+          "warningBars": 1,
+          "onFinish": "store",
+          "voice": 2,
+          "slot": 2
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": [
+              "Guitar A"
+            ]
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": [
+              "Synth A"
+            ]
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": true
+          }
+        },
+        "params": {},
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      }
+    },
+    {
+      "id": "bridge",
+      "occurrence": 1,
+      "bars": 4,
+      "startBar": 29,
+      "events": [
+        {
+          "actionId": "bridge-monitor",
+          "kind": "monitorOn",
+          "partId": "bridge",
+          "occurrence": 1,
+          "songBar": 29,
+          "bar": 1,
+          "durationBars": 4,
+          "source": "Guitar",
+          "quantization": "bar",
+          "warningBars": 0
+        },
+        {
+          "actionId": "bridge-cue",
+          "kind": "cue",
+          "partId": "bridge",
+          "occurrence": 1,
+          "songBar": 31,
+          "bar": 3,
+          "text": "Prepare guitar solo",
+          "quantization": "bar",
+          "warningBars": 0
+        },
+        {
+          "actionId": "bridge-hold",
+          "kind": "holdAtEnd",
+          "partId": "bridge",
+          "occurrence": 1,
+          "songBar": 32,
+          "bar": 4,
+          "quantization": "bar",
+          "warningBars": 0
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": true,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      }
+    },
+    {
+      "id": "final-chorus",
+      "occurrence": 1,
+      "bars": 16,
+      "startBar": 33,
+      "events": [
+        {
+          "actionId": "bridge-monitor:finite-monitor-off",
+          "kind": "monitorOff",
+          "partId": "final-chorus",
+          "occurrence": 1,
+          "songBar": 33,
+          "bar": 1,
+          "source": "Guitar",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finiteMonitorOff"
+        },
+        {
+          "actionId": "final-guitar-a",
+          "kind": "playLoop",
+          "partId": "final-chorus",
+          "occurrence": 1,
+          "songBar": 33,
+          "bar": 1,
+          "durationBars": 16,
+          "source": "Guitar",
+          "loop": "Guitar A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "variantKey": null,
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "final-guitar-b",
+          "kind": "playLoop",
+          "partId": "final-chorus",
+          "occurrence": 1,
+          "songBar": 33,
+          "bar": 1,
+          "durationBars": 16,
+          "source": "Guitar",
+          "loop": "Guitar B",
+          "quantization": "bar",
+          "warningBars": 0,
+          "variantKey": null,
+          "voice": 2,
+          "slot": 2
+        },
+        {
+          "actionId": "final-synth-a",
+          "kind": "playLoop",
+          "partId": "final-chorus",
+          "occurrence": 1,
+          "songBar": 33,
+          "bar": 1,
+          "durationBars": 16,
+          "source": "Synth",
+          "loop": "Synth A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "variantKey": null,
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "final-filter-start",
+          "kind": "setParam",
+          "partId": "final-chorus",
+          "occurrence": 1,
+          "songBar": 33,
+          "bar": 1,
+          "target": "Filter Macro",
+          "value": 0.2,
+          "row": 0,
+          "quantization": "bar",
+          "warningBars": 0
+        },
+        {
+          "actionId": "final-filter-ramp",
+          "kind": "rampParam",
+          "partId": "final-chorus",
+          "occurrence": 1,
+          "songBar": 41,
+          "bar": 9,
+          "durationBars": 8,
+          "target": "Filter Macro",
+          "from": 0.2,
+          "to": 0.8,
+          "row": 0,
+          "quantization": "bar",
+          "warningBars": 0
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": true,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {},
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": [
+              "Guitar A",
+              "Guitar B"
+            ]
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": [
+              "Synth A"
+            ]
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {
+          "Filter Macro": 0.8
+        },
+        "devices": {}
+      }
+    },
+    {
+      "id": "outro",
+      "occurrence": 1,
+      "bars": 4,
+      "startBar": 49,
+      "events": [
+        {
+          "actionId": "final-guitar-a:finite-stop",
+          "kind": "stopLoop",
+          "partId": "outro",
+          "occurrence": 1,
+          "songBar": 49,
+          "bar": 1,
+          "source": "Guitar",
+          "loop": "Guitar A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finitePlaybackStop",
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "final-guitar-b:finite-stop",
+          "kind": "stopLoop",
+          "partId": "outro",
+          "occurrence": 1,
+          "songBar": 49,
+          "bar": 1,
+          "source": "Guitar",
+          "loop": "Guitar B",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finitePlaybackStop",
+          "voice": 2,
+          "slot": 2
+        },
+        {
+          "actionId": "final-synth-a:finite-stop",
+          "kind": "stopLoop",
+          "partId": "outro",
+          "occurrence": 1,
+          "songBar": 49,
+          "bar": 1,
+          "source": "Synth",
+          "loop": "Synth A",
+          "quantization": "bar",
+          "warningBars": 0,
+          "synthetic": "finitePlaybackStop",
+          "voice": 1,
+          "slot": 1
+        },
+        {
+          "actionId": "outro-fade",
+          "kind": "rampParam",
+          "partId": "outro",
+          "occurrence": 1,
+          "songBar": 49,
+          "bar": 1,
+          "durationBars": 4,
+          "target": "Song Volume",
+          "from": 1,
+          "to": 0,
+          "row": 0,
+          "quantization": "bar",
+          "warningBars": 0
+        },
+        {
+          "actionId": "outro-continue",
+          "kind": "continueToNext",
+          "partId": "outro",
+          "occurrence": 1,
+          "songBar": 52,
+          "bar": 4,
+          "quantization": "bar",
+          "warningBars": 0
+        }
+      ],
+      "entryState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": [
+              "Guitar A",
+              "Guitar B"
+            ]
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": [
+              "Synth A"
+            ]
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {
+          "Filter Macro": 0.8
+        },
+        "devices": {}
+      },
+      "exitState": {
+        "sources": {
+          "Guitar": {
+            "monitor": false,
+            "playing": []
+          },
+          "Synth": {
+            "monitor": false,
+            "playing": []
+          }
+        },
+        "assets": {
+          "Drums": {
+            "playing": false
+          }
+        },
+        "params": {
+          "Filter Macro": 0.8,
+          "Song Volume": 0
+        },
+        "devices": {}
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "bar": 1,
+      "text": "RECORD Guitar A",
+      "partId": "intro",
+      "actionId": "intro-guitar-a",
+      "clamped": true
+    },
+    {
+      "bar": 5,
+      "text": "PLAY Guitar A",
+      "partId": "verse-1",
+      "actionId": "verse-1-guitar-a",
+      "clamped": false
+    },
+    {
+      "bar": 4,
+      "text": "RECORD Synth A",
+      "partId": "verse-1",
+      "actionId": "verse-1-synth-a",
+      "clamped": false
+    },
+    {
+      "bar": 13,
+      "text": "PLAY Guitar A",
+      "partId": "chorus",
+      "actionId": "chorus-guitar-a",
+      "clamped": false
+    },
+    {
+      "bar": 13,
+      "text": "PLAY Synth A",
+      "partId": "chorus",
+      "actionId": "chorus-synth-a",
+      "clamped": false
+    },
+    {
+      "bar": 13,
+      "text": "LAUNCH Drums",
+      "partId": "chorus",
+      "actionId": "chorus-drums",
+      "clamped": false
+    },
+    {
+      "bar": 21,
+      "text": "STOP Guitar A",
+      "partId": "verse-2",
+      "actionId": "chorus-guitar-a:finite-stop",
+      "clamped": false
+    },
+    {
+      "bar": 21,
+      "text": "STOP Synth A",
+      "partId": "verse-2",
+      "actionId": "chorus-synth-a:finite-stop",
+      "clamped": false
+    },
+    {
+      "bar": 21,
+      "text": "STOP ASSET Drums",
+      "partId": "verse-2",
+      "actionId": "chorus-drums:finite-stop",
+      "clamped": false
+    },
+    {
+      "bar": 20,
+      "text": "RECORD Guitar B",
+      "partId": "verse-2",
+      "actionId": "verse-2-guitar-b",
+      "clamped": false
+    },
+    {
+      "bar": 29,
+      "text": "MONITOR ON Guitar",
+      "partId": "bridge",
+      "actionId": "bridge-monitor",
+      "clamped": false
+    },
+    {
+      "bar": 31,
+      "text": "CUE Prepare guitar solo",
+      "partId": "bridge",
+      "actionId": "bridge-cue",
+      "clamped": false
+    },
+    {
+      "bar": 32,
+      "text": "HOLD",
+      "partId": "bridge",
+      "actionId": "bridge-hold",
+      "clamped": false
+    },
+    {
+      "bar": 33,
+      "text": "MONITOR OFF Guitar",
+      "partId": "final-chorus",
+      "actionId": "bridge-monitor:finite-monitor-off",
+      "clamped": false
+    },
+    {
+      "bar": 33,
+      "text": "PLAY Guitar A",
+      "partId": "final-chorus",
+      "actionId": "final-guitar-a",
+      "clamped": false
+    },
+    {
+      "bar": 33,
+      "text": "PLAY Guitar B",
+      "partId": "final-chorus",
+      "actionId": "final-guitar-b",
+      "clamped": false
+    },
+    {
+      "bar": 33,
+      "text": "PLAY Synth A",
+      "partId": "final-chorus",
+      "actionId": "final-synth-a",
+      "clamped": false
+    },
+    {
+      "bar": 33,
+      "text": "SET Filter Macro",
+      "partId": "final-chorus",
+      "actionId": "final-filter-start",
+      "clamped": false
+    },
+    {
+      "bar": 41,
+      "text": "RAMP Filter Macro",
+      "partId": "final-chorus",
+      "actionId": "final-filter-ramp",
+      "clamped": false
+    },
+    {
+      "bar": 49,
+      "text": "STOP Guitar A",
+      "partId": "outro",
+      "actionId": "final-guitar-a:finite-stop",
+      "clamped": false
+    },
+    {
+      "bar": 49,
+      "text": "STOP Guitar B",
+      "partId": "outro",
+      "actionId": "final-guitar-b:finite-stop",
+      "clamped": false
+    },
+    {
+      "bar": 49,
+      "text": "STOP Synth A",
+      "partId": "outro",
+      "actionId": "final-synth-a:finite-stop",
+      "clamped": false
+    },
+    {
+      "bar": 49,
+      "text": "RAMP Song Volume",
+      "partId": "outro",
+      "actionId": "outro-fade",
+      "clamped": false
+    },
+    {
+      "bar": 52,
+      "text": "CONTINUE",
+      "partId": "outro",
+      "actionId": "outro-continue",
+      "clamped": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,43 @@
+{
+  "observerBuild": "m0a-observer-15",
+  "liveVersion": "12.4.3",
+  "setPath": "/Users/performer/code/performance-arranger/harness/test-show/test-show.als",
+  "recording": {
+    "concurrentArm": true,
+    "exclusiveArm": false,
+    "meters": [
+      { "numerator": 7, "denominator": 8, "requestedBeats": 3.5, "observedBeats": [3.5, 3.5] },
+      { "numerator": 5, "denominator": 4, "requestedBeats": 5, "observedBeats": [5, 5] },
+      { "numerator": 4, "denominator": 4, "requestedBeats": 4, "observedBeats": [4, 4] }
+    ]
+  },
+  "scheduledStop": {
+    "operation": "empty Stop Button ClipSlot.fire(q_bar)",
+    "distanceFromBarBeats": 0.017625
+  },
+  "immediateStop": {
+    "selectedOperation": "Track.stop_all_clips(False)",
+    "latencyBeats": 0.22,
+    "unsupportedOperations": ["ClipSlot.stop", "Clip.stop"]
+  },
+  "monitoring": {
+    "directReadback": true,
+    "monitorIn": 0,
+    "monitorOff": 2,
+    "baseline": "dedicated muted Thru track"
+  },
+  "topology": {
+    "flatNamedTracks": true,
+    "duplicateTrack": true,
+    "groupCreationSurface": false,
+    "selected": "flat-named"
+  },
+  "cleanup": {
+    "remainingArrTracks": [],
+    "remainingProbeRecordings": [],
+    "transportPlaying": false,
+    "restoredTempo": 120,
+    "restoredMeter": [4, 4],
+    "fixtureSha256": "29d88d4595ef34302be19b3475f6d962b4bb38d29c0962de95bdf83e477d2e6b"
+  }
+}

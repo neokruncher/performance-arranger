@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "name": "Three Song Test Show",
+  "warningBars": 2,
+  "songs": [
+    {
+      "id": "opening",
+      "name": "Opening",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [],
+      "assets": [{ "alias": "Opening Hit", "kind": "oneShot" }],
+      "parts": [{ "id": "opening-part", "name": "Opening", "bars": 4, "actions": [{ "id": "opening-hit", "type": "triggerOneShot", "bar": 1, "asset": "Opening Hit" }] }],
+      "arrangement": [{ "partId": "opening-part", "repeats": 1 }],
+      "transition": { "mode": "auto" }
+    },
+    {
+      "id": "seven-eight",
+      "name": "Seven Eight",
+      "bpm": 105,
+      "timeSig": { "num": 7, "den": 8 },
+      "sources": [{ "alias": "Vocal", "type": "audio", "loops": ["Vocal A"] }],
+      "assets": [],
+      "parts": [{ "id": "verse", "name": "Verse", "bars": 7, "actions": [{ "id": "vocal-a", "type": "recordLoop", "bar": 1, "durationBars": 7, "source": "Vocal", "loop": "Vocal A" }] }],
+      "arrangement": ["verse"],
+      "transition": { "mode": "autoAfterPart", "partId": "verse" }
+    },
+    {
+      "id": "five-four",
+      "name": "Five Four",
+      "bpm": 96,
+      "timeSig": { "num": 5, "den": 4 },
+      "sources": [],
+      "assets": [],
+      "parts": [{ "id": "hold", "name": "Hold", "bars": 5, "actions": [{ "id": "wait-here", "type": "holdAtEnd", "bar": 5 }] }],
+      "arrangement": ["hold"],
+      "transition": { "mode": "wait" }
+    }
+  ]
+}

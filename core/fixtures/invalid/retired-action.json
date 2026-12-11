@@ -1,0 +1,22 @@
+{
+  "expectedErrorCodes": ["action.retired"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Retired Action",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [{ "alias": "Guitar", "type": "audio", "loops": ["Guitar A"] }],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 4, "actions": [
+        { "id": "record", "type": "recordLoop", "bar": 1, "durationBars": 1, "source": "Guitar", "loop": "Guitar A", "quantization": "bar", "warningBars": 2 },
+        { "id": "old-stop", "type": "stopLoop", "bar": 3, "source": "Guitar", "loop": "Guitar A", "quantization": "bar", "warningBars": 2 }
+      ] }],
+      "arrangement": [{ "partId": "part", "repeats": 1 }],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "build": "kr-observer-5",
+  "heartbeatSchemaVersion": 1,
+  "mode": "production-exact-set-trigger-worker"
+}

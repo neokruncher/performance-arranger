@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "show": "starter",
+  "countInBars": 1,
+  "events": [
+    {
+      "type": "songMap",
+      "beat": 0,
+      "songMap": {
+        "songId": "first-loop",
+        "songName": "First Loop",
+        "bpm": 100,
+        "timeSig": {
+          "num": 4,
+          "den": 4
+        },
+        "barBeats": 4,
+        "totalBars": 8,
+        "parts": [
+          {
+            "id": "record",
+            "name": "Record",
+            "occurrence": 1,
+            "bars": 4,
+            "startBar": 1
+          },
+          {
+            "id": "listen",
+            "name": "Listen",
+            "occurrence": 1,
+            "bars": 4,
+            "startBar": 5
+          }
+        ],
+        "markers": [
+          {
+            "partIndex": 0,
+            "partId": "record",
+            "kind": "recordLoop",
+            "bar": 2,
+            "songBar": 2,
+            "source": "Loop 1",
+            "loop": "Take A",
+            "durationBars": 1
+          },
+          {
+            "partIndex": 0,
+            "partId": "record",
+            "kind": "playLoop",
+            "bar": 3,
+            "songBar": 3,
+            "source": "Loop 1",
+            "loop": "Take A",
+            "durationBars": 2
+          },
+          {
+            "partIndex": 1,
+            "partId": "listen",
+            "kind": "playLoop",
+            "bar": 1,
+            "songBar": 5,
+            "source": "Loop 1",
+            "loop": "Take A",
+            "durationBars": 4
+          },
+          {
+            "partIndex": 1,
+            "partId": "listen",
+            "kind": "stopLoop",
+            "bar": 5,
+            "songBar": 9,
+            "source": "Loop 1",
+            "loop": "Take A",
+            "synthetic": true
+          }
+        ],
+        "clickWindows": [
+          {
+            "startBar": 1,
+            "bars": 2
+          }
+        ],
+        "follow": "wait"
+      }
+    },
+    {
+      "type": "showState",
+      "beat": 0,
+      "state": "Transitioning",
+      "from": null,
+      "to": "first-loop",
+      "mode": "start"
+    },
+    {
+      "type": "songTransition",
+      "beat": 0,
+      "from": null,
+      "to": "first-loop"
+    },
+    {
+      "type": "transitionTempo",
+      "beat": 0,
+      "songId": "first-loop",
+      "tempo": 100
+    },
+    {
+      "type": "transitionPrepared",
+      "beat": 0,
+      "songId": "first-loop"
+    },
+    {
+      "type": "state",
+      "beat": 0,
+      "state": "Preflight"
+    },
+    {
+      "type": "position",
+      "beat": 0,
+      "partId": "record",
+      "partBar": 0,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "state",
+      "beat": 0,
+      "state": "Ready"
+    },
+    {
+      "type": "position",
+      "beat": 0,
+      "partId": "record",
+      "partBar": 0,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "state",
+      "beat": 0,
+      "state": "CountIn",
+      "partId": "record",
+      "countInBars": 1,
+      "captureMetronome": "firstRecord"
+    },
+    {
+      "type": "position",
+      "beat": 0,
+      "partId": "record",
+      "partBar": 0,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "captureMonitorOpen",
+      "beat": 0,
+      "source": "Loop 1",
+      "requestedAtMs": 0,
+      "completedAtMs": 1,
+      "durationMs": 1
+    },
+    {
+      "type": "showState",
+      "beat": 0,
+      "state": "Running",
+      "songId": "first-loop"
+    },
+    {
+      "type": "actionQueued",
+      "beat": 0.5,
+      "actionId": "cue-play",
+      "kind": "cue",
+      "partId": "record",
+      "targetBeat": 4
+    },
+    {
+      "type": "captureMetronomeOn",
+      "beat": 3.5,
+      "startBeat": 4,
+      "endBeat": 12
+    },
+    {
+      "type": "warning",
+      "beat": 4,
+      "text": "CUE Play — recording starts at bar 2",
+      "partId": "record",
+      "actionId": "cue-play",
+      "warningBars": 0
+    },
+    {
+      "type": "warning",
+      "beat": 4,
+      "text": "RECORD Take A",
+      "partId": "record",
+      "actionId": "take-a",
+      "warningBars": 1
+    },
+    {
+      "type": "cue",
+      "beat": 4,
+      "text": "Play — recording starts at bar 2",
+      "partId": "record"
+    },
+    {
+      "type": "position",
+      "beat": 4,
+      "partId": "record",
+      "partBar": 1,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "state",
+      "beat": 4,
+      "state": "Running",
+      "partId": "record"
+    },
+    {
+      "type": "position",
+      "beat": 4,
+      "partId": "record",
+      "partBar": 1,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "recordingLaneArm",
+      "beat": 4.25,
+      "phase": "dispatch",
+      "actionId": "take-a",
+      "partId": "record",
+      "track": "ARR-L1-Audio",
+      "targetBeat": 8,
+      "armed": true
+    },
+    {
+      "type": "actionQueued",
+      "beat": 4.5,
+      "actionId": "take-a",
+      "kind": "recordLoop",
+      "partId": "record",
+      "targetBeat": 8,
+      "source": "Loop 1",
+      "loop": "Take A",
+      "sourceBankLabel": "Ext. In / 1",
+      "laneLabel": "Loop 1 · Ext. In / 1",
+      "durationBars": 1,
+      "track": "ARR-L1-Audio",
+      "slot": 0,
+      "readback": {
+        "name": "",
+        "hasClip": false,
+        "hasStopButton": true,
+        "isRecording": false,
+        "isPlaying": false,
+        "isTriggered": true,
+        "lengthBeats": 0,
+        "filePath": "",
+        "requestedAtBeat": 4.5,
+        "acceptedAtBeat": 4.5,
+        "acceptedVia": "queued",
+        "launchGuard": {
+          "targetBeat": 8,
+          "observedAtBeat": 4.5
+        },
+        "armed": true
+      }
+    },
+    {
+      "type": "position",
+      "beat": 8,
+      "partId": "record",
+      "partBar": 2,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "actionQueued",
+      "beat": 8.5,
+      "actionId": "take-a-play",
+      "kind": "playLoop",
+      "partId": "record",
+      "targetBeat": 12,
+      "source": "Loop 1",
+      "loop": "Take A",
+      "sourceBankLabel": "Ext. In / 1",
+      "laneLabel": "Loop 1 · Ext. In / 1",
+      "durationBars": 2,
+      "track": "ARR-L1-Audio",
+      "slot": 0,
+      "readback": {
+        "autoPlayHandoff": true
+      }
+    },
+    {
+      "type": "warning",
+      "beat": 12,
+      "text": "PLAY Take A",
+      "partId": "record",
+      "actionId": "take-a-play",
+      "warningBars": 0
+    },
+    {
+      "type": "captureMetronomeOff",
+      "beat": 12
+    },
+    {
+      "type": "captureComplete",
+      "beat": 12,
+      "actionId": "take-a",
+      "source": "Loop 1",
+      "loop": "Take A",
+      "onFinish": "play"
+    },
+    {
+      "type": "position",
+      "beat": 12,
+      "partId": "record",
+      "partBar": 3,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "captureMonitorRestore",
+      "beat": 12.5,
+      "source": "Loop 1",
+      "requestedAtMs": 2,
+      "completedAtMs": 3,
+      "durationMs": 1
+    },
+    {
+      "type": "position",
+      "beat": 16,
+      "partId": "record",
+      "partBar": 4,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "actionQueued",
+      "beat": 16.5,
+      "actionId": "cue-listen",
+      "kind": "cue",
+      "partId": "listen",
+      "targetBeat": 20
+    },
+    {
+      "type": "actionQueued",
+      "beat": 16.5,
+      "actionId": "take-a-listen",
+      "kind": "playLoop",
+      "partId": "listen",
+      "targetBeat": 20,
+      "source": "Loop 1",
+      "loop": "Take A",
+      "sourceBankLabel": "Ext. In / 1",
+      "laneLabel": "Loop 1 · Ext. In / 1",
+      "durationBars": 4,
+      "track": "ARR-L1-Audio",
+      "slot": 0,
+      "readback": {
+        "name": "Take A · take 1",
+        "hasClip": true,
+        "hasStopButton": false,
+        "isRecording": false,
+        "isPlaying": true,
+        "isTriggered": false,
+        "lengthBeats": 4,
+        "filePath": "",
+        "requestedAtBeat": 16.5,
+        "launchAccepted": false,
+        "alreadyPlaying": true,
+        "acceptedVia": "already-playing",
+        "acceptedAtBeat": 16.5,
+        "launchGuard": {
+          "targetBeat": 20,
+          "observedAtBeat": 16.5,
+          "previousSlot": 0,
+          "previousPlaying": true,
+          "previousStillQueued": false
+        }
+      }
+    },
+    {
+      "type": "warning",
+      "beat": 20,
+      "text": "CUE Your loop is playing — tap to continue",
+      "partId": "listen",
+      "actionId": "cue-listen",
+      "warningBars": 0
+    },
+    {
+      "type": "warning",
+      "beat": 20,
+      "text": "PLAY Take A",
+      "partId": "listen",
+      "actionId": "take-a-listen",
+      "warningBars": 0
+    },
+    {
+      "type": "cue",
+      "beat": 20,
+      "text": "Your loop is playing — tap to continue",
+      "partId": "listen"
+    },
+    {
+      "type": "state",
+      "beat": 20,
+      "state": "Transitioning",
+      "from": "record",
+      "to": "listen"
+    },
+    {
+      "type": "position",
+      "beat": 20,
+      "partId": "record",
+      "partBar": 4,
+      "partBars": 4,
+      "nextPartId": "listen",
+      "nextPartBars": 4
+    },
+    {
+      "type": "state",
+      "beat": 20,
+      "state": "Running",
+      "partId": "listen"
+    },
+    {
+      "type": "position",
+      "beat": 20,
+      "partId": "listen",
+      "partBar": 1,
+      "partBars": 4,
+      "nextPartId": null,
+      "nextPartBars": null
+    },
+    {
+      "type": "position",
+      "beat": 24,
+      "partId": "listen",
+      "partBar": 2,
+      "partBars": 4,
+      "nextPartId": null,
+      "nextPartBars": null
+    },
+    {
+      "type": "position",
+      "beat": 28,
+      "partId": "listen",
+      "partBar": 3,
+      "partBars": 4,
+      "nextPartId": null,
+      "nextPartBars": null
+    },
+    {
+      "type": "position",
+      "beat": 32,
+      "partId": "listen",
+      "partBar": 4,
+      "partBars": 4,
+      "nextPartId": null,
+      "nextPartBars": null
+    },
+    {
+      "type": "recordingLaneArm",
+      "beat": 32.25,
+      "phase": "disarm",
+      "actionId": "take-a-listen:finite-stop",
+      "partId": "listen",
+      "track": "ARR-L1-Audio",
+      "targetBeat": 36,
+      "armed": false
+    },
+    {
+      "type": "actionQueued",
+      "beat": 32.5,
+      "actionId": "take-a-listen:finite-stop",
+      "kind": "stopLoop",
+      "partId": "listen",
+      "targetBeat": 36,
+      "source": "Loop 1",
+      "loop": "Take A",
+      "sourceBankLabel": "Ext. In / 1",
+      "laneLabel": "Loop 1 · Ext. In / 1",
+      "track": "ARR-L1-Audio",
+      "slot": 0,
+      "readback": {
+        "name": "",
+        "hasClip": false,
+        "hasStopButton": true,
+        "isRecording": false,
+        "isPlaying": false,
+        "isTriggered": true,
+        "lengthBeats": 0,
+        "filePath": "",
+        "requestedAtBeat": 32.5
+      }
+    },
+    {
+      "type": "warning",
+      "beat": 36,
+      "text": "STOP Take A",
+      "partId": "listen",
+      "actionId": "take-a-listen:finite-stop",
+      "warningBars": 0
+    },
+    {
+      "type": "state",
+      "beat": 36,
+      "state": "Complete"
+    },
+    {
+      "type": "position",
+      "beat": 36,
+      "partId": "listen",
+      "partBar": 4,
+      "partBars": 4,
+      "nextPartId": null,
+      "nextPartBars": null
+    },
+    {
+      "type": "showState",
+      "beat": 36,
+      "state": "Holding",
+      "songId": "first-loop",
+      "mode": "wait"
+    },
+    {
+      "type": "showState",
+      "beat": 36,
+      "state": "Complete"
+    }
+  ]
+}

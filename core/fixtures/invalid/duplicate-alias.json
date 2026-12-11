@@ -1,0 +1,19 @@
+{
+  "expectedErrorCodes": ["alias.duplicate"],
+  "plan": {
+    "schemaVersion": 1,
+    "name": "Duplicate Alias",
+    "warningBars": 2,
+    "songs": [{
+      "id": "song",
+      "name": "Song",
+      "bpm": 120,
+      "timeSig": { "num": 4, "den": 4 },
+      "sources": [{ "alias": "Guitar", "type": "audio", "loops": ["Guitar"] }],
+      "assets": [],
+      "parts": [{ "id": "part", "name": "Part", "bars": 1, "actions": [] }],
+      "arrangement": [{ "partId": "part", "repeats": 1 }],
+      "transition": { "mode": "wait" }
+    }]
+  }
+}

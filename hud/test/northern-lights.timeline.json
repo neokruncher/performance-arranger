@@ -1,0 +1,133 @@
+{
+  "name": "Northern Lights HUD golden timeline",
+  "warningBars": 2,
+  "frames": [
+    {
+      "afterMs": 0,
+      "state": {
+        "performanceState": "Idle",
+        "show": { "index": 1, "total": 1, "song": "Northern Lights", "bpm": 118 },
+        "part": { "name": "Standby", "bar": null, "bars": null, "nextName": "Intro", "nextBars": 4 },
+        "cue": { "kicker": "Standby", "text": "Northern Lights", "tone": "stopped" },
+        "now": [
+          { "label": "Guitar In", "status": "Off", "tone": "stopped" },
+          { "label": "Synth In", "status": "Off", "tone": "stopped" }
+        ],
+        "next": [
+          { "label": "Guitar A", "status": "Record 4 bars", "tone": "imminent" },
+          { "label": "Synth A", "status": "Stopped", "tone": "stopped" }
+        ]
+      }
+    },
+    {
+      "afterMs": 550,
+      "state": {
+        "performanceState": "Preflight",
+        "part": { "name": "Preflight", "bar": null, "bars": null },
+        "cue": { "kicker": "Checking", "text": "Performance resources", "tone": "queued" }
+      }
+    },
+    {
+      "afterMs": 550,
+      "state": {
+        "performanceState": "Ready",
+        "part": { "name": "Ready", "bar": null, "bars": null },
+        "cue": { "kicker": "Ready", "text": "Start when ready", "tone": "playing" }
+      }
+    },
+    {
+      "afterMs": 700,
+      "state": {
+        "performanceState": "CountIn",
+        "part": { "name": "Intro", "bar": 0, "bars": 4 },
+        "cue": { "kicker": "Count in", "text": "Record Guitar A", "tone": "imminent", "barsUntil": 1 }
+      }
+    },
+    {
+      "afterMs": 850,
+      "state": {
+        "performanceState": "Running",
+        "part": { "name": "Intro", "bar": 1, "bars": 4, "nextName": "Verse 1", "nextBars": 8 },
+        "cue": { "kicker": "Now", "text": "Record Guitar A", "tone": "recording", "barsUntil": 0 },
+        "now": [
+          { "label": "Guitar A", "status": "Recording", "tone": "recording" },
+          { "label": "Synth A", "status": "Stopped", "tone": "stopped" }
+        ],
+        "next": [
+          { "label": "Guitar A", "status": "Play", "tone": "queued" },
+          { "label": "Synth A", "status": "Record 4 bars", "tone": "imminent" }
+        ]
+      }
+    },
+    {
+      "afterMs": 1100,
+      "state": {
+        "performanceState": "Running",
+        "part": { "name": "Verse 1", "bar": 6, "bars": 8, "nextName": "Chorus", "nextBars": 8 },
+        "cue": { "kicker": "Up next", "text": "Record Guitar B", "tone": "warning", "barsUntil": 2 },
+        "now": [
+          { "label": "Guitar A", "status": "Playing", "tone": "playing" },
+          { "label": "Synth A", "status": "Playing", "tone": "playing" },
+          { "label": "Guitar In", "status": "Off", "tone": "stopped" }
+        ],
+        "next": [
+          { "label": "Guitar B", "status": "Record 4 bars", "tone": "imminent" },
+          { "label": "Drums", "status": "Launch", "tone": "queued" },
+          { "label": "Guitar In", "status": "Monitor on", "tone": "monitoring" }
+        ]
+      }
+    },
+    {
+      "afterMs": 1100,
+      "state": {
+        "performanceState": "Holding",
+        "part": { "name": "Bridge", "bar": 4, "bars": 4, "nextName": "Final Chorus", "nextBars": 16 },
+        "cue": { "kicker": "Holding", "text": "Continue when ready", "tone": "warning" },
+        "now": [
+          { "label": "Guitar In", "status": "Monitoring", "tone": "monitoring" },
+          { "label": "Guitar A", "status": "Playing", "tone": "playing" }
+        ],
+        "next": [
+          { "label": "Final Chorus", "status": "Queued", "tone": "queued" }
+        ]
+      }
+    },
+    {
+      "afterMs": 900,
+      "state": {
+        "performanceState": "Transitioning",
+        "part": { "name": "Transition", "bar": null, "bars": null, "nextName": "Final Chorus", "nextBars": 16 },
+        "cue": { "kicker": "Transition", "text": "Final Chorus", "tone": "queued" },
+        "message": { "text": "Manual override · Filter Macro", "tone": "override" }
+      }
+    },
+    {
+      "afterMs": 900,
+      "state": {
+        "performanceState": "Complete",
+        "part": { "name": "Complete", "bar": null, "bars": null, "nextName": null, "nextBars": null },
+        "cue": { "kicker": "Complete", "text": "Northern Lights", "tone": "playing" },
+        "message": null,
+        "now": [
+          { "label": "Guitar A", "status": "Stopped", "tone": "stopped" },
+          { "label": "Synth A", "status": "Stopped", "tone": "stopped" }
+        ],
+        "next": []
+      }
+    },
+    {
+      "afterMs": 900,
+      "state": {
+        "performanceState": "Panic",
+        "part": { "name": "Stopped", "bar": null, "bars": null },
+        "cue": { "kicker": "Stopped", "text": "Input safe · Transport stopped", "tone": "error" },
+        "message": { "text": "Performance stopped safely", "tone": "error" },
+        "now": [
+          { "label": "Guitar In", "status": "Monitoring", "tone": "monitoring" },
+          { "label": "All loops", "status": "Stopped", "tone": "stopped" }
+        ],
+        "next": []
+      }
+    }
+  ]
+}
