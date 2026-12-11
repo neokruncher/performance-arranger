@@ -14,6 +14,22 @@ whole band, one instrument at a time, and never touch the mouse.
 - Launch prerecorded clips, switch your live input, move knobs.
 - Run a whole setlist from one Live Set.
 
+## See it
+
+**Plan it** in the Set Editor: drag blocks onto a timeline, one lane per
+instrument, one tab per section.
+
+![The Set Editor with a Song laid out](docs/media/vamp-editor.png)
+
+**Play it** from the performer screen: it counts you in, turns red while it
+records, and shows what is next.
+
+| Recording the bass | Soloing over three loops |
+|---|---|
+| ![The performer screen recording a bass loop](docs/media/vamp-3-recording-bass.png) | ![The performer screen during a guitar solo](docs/media/vamp-5-guitar-solo.png) |
+
+[Watch the whole Song as a video](docs/media/vamp.mp4) (49 seconds, no sound).
+
 ## Get it
 
 1. Download the latest zip from
