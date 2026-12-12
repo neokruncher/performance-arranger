@@ -15,7 +15,6 @@ import { replaceDependency } from './amxd-dependency.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const run = promisify(execFile);
-const nativeFreeze = '22cab75f96397ac1ecd34c68d21e5ce6cf003cfe';
 export const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 export async function readTestSource(outputDirectory) {
@@ -99,7 +98,9 @@ export function inspectSourceCandidate(bytes, source) {
 }
 
 export async function buildTestCandidate(source) {
-  const { stdout } = await run('git', ['show', `${nativeFreeze}:device/Arranger.maxpat`], { cwd: root });
+  // The patcher source as it stood at the October native freeze, kept as a
+  // file so the check needs no git history (the public repo has none).
+  const stdout = await readFile(path.join(root, 'device/Arranger.native-freeze.maxpat'), 'utf8');
   assert.ok(isDeepStrictEqual(nativeOnlyFields(source.patcher), nativeOnlyFields(JSON.parse(stdout).patcher)),
     'source includes an edit outside the replace-only sync; use a native Max capture');
   const seed = await readFile(path.join(root, 'device/build/Arranger-test.amxd'));
