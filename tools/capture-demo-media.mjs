@@ -19,6 +19,7 @@ import { templateDemoShow } from '../core/fixtures/demo-template.js';
 import { createHudView } from '../hud/event-contract.js';
 import { startFakeEventServer } from '../hud/test/fake-event-server.mjs';
 import { rehearsalGoldenUrl } from '../hud/test/rehearsal/record-stream.mjs';
+import { PERFORMER_CALLOUTS, SET_EDITOR_CALLOUTS } from './media-callouts.mjs';
 
 const run = promisify(execFile);
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'media');
@@ -34,6 +35,73 @@ const STILLS = [
 ];
 const EPS = 1e-7;
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function labelledScreenshot(page, { path: file, callouts, fullPage = false }) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const rects = [];
+  for (const callout of callouts) {
+    const selectors = callout.selectors ?? [callout.selector];
+    const boxes = [];
+    for (const selector of selectors) {
+      const matches = callout.selectors ? await page.locator(selector).all() : [page.locator(selector).first()];
+      for (const match of matches) {
+        const box = await match.boundingBox();
+        if (!box) throw new Error(`callout ${callout.number} (${callout.label}): ${selector} has no box`);
+        boxes.push(box);
+      }
+    }
+    const left = Math.min(...boxes.map(({ x }) => x));
+    const top = Math.min(...boxes.map(({ y }) => y));
+    const right = Math.max(...boxes.map(({ x, width }) => x + width));
+    const bottom = Math.max(...boxes.map(({ y, height }) => y + height));
+    rects.push({ ...callout, x: left, y: top, width: right - left, height: bottom - top });
+  }
+  await page.evaluate((marks) => {
+    const layer = document.createElement('div');
+    layer.dataset.mediaCallouts = 'true';
+    Object.assign(layer.style, {
+      position: 'absolute', left: '0', top: '0',
+      width: `${document.documentElement.scrollWidth}px`,
+      height: `${document.documentElement.scrollHeight}px`,
+      pointerEvents: 'none', zIndex: '2147483647',
+    });
+    for (const { number, x, y, width, height, badge: placement = 'top-left' } of marks) {
+      const ring = document.createElement('div');
+      Object.assign(ring.style, {
+        position: 'absolute', left: `${x + window.scrollX}px`, top: `${y + window.scrollY}px`,
+        width: `${width}px`, height: `${height}px`, border: '2px solid #ffd24a',
+        borderRadius: '8px', background: 'rgba(255, 210, 74, 0.08)',
+        boxShadow: '0 0 0 2px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 210, 74, 0.45)',
+      });
+      const badge = document.createElement('div');
+      // A bottom badge keeps a button's neighbour readable when the ring's own
+      // top-left corner is already occupied (badge 11, Preflight · Redo).
+      const left = placement === 'bottom'
+        ? x + window.scrollX + width / 2 - 13
+        : x + window.scrollX - 28;
+      const top = placement === 'bottom'
+        ? y + window.scrollY + height + 2
+        : y + window.scrollY - 13;
+      Object.assign(badge.style, {
+        position: 'absolute',
+        left: `${Math.max(4, left)}px`,
+        top: `${Math.max(4, top)}px`,
+        display: 'grid', placeItems: 'center', width: '26px', height: '26px',
+        borderRadius: '50%', background: '#ffd24a', color: '#101318',
+        font: '800 15px/1 Inter, ui-sans-serif, system-ui, sans-serif',
+        boxShadow: '0 0 0 2px #080a0d, 0 2px 8px rgba(0, 0, 0, 0.6)',
+      });
+      badge.textContent = String(number);
+      layer.append(ring, badge);
+    }
+    document.body.append(layer);
+  }, rects);
+  try {
+    await page.screenshot({ path: file, fullPage });
+  } finally {
+    await page.evaluate(() => document.querySelector('[data-media-callouts]')?.remove());
+  }
+}
 
 // The runtime follows every event with a hudState frame built from the live
 // performance (runtime-main performanceHudState): which Song and tempo, and
@@ -108,6 +176,11 @@ try {
   await editor.getByTestId(`part-tab-${song.parts.at(-1).id}`).click();
   await delay(400);
   await editor.screenshot({ path: path.join(OUT, 'vamp-editor.png') });
+  await labelledScreenshot(editor, {
+    path: path.join(OUT, 'set-editor-labelled.png'),
+    callouts: SET_EDITOR_CALLOUTS,
+    fullPage: true,
+  });
   await editor.close();
 
   // The performer screen, recorded while the Song plays.
@@ -150,6 +223,41 @@ try {
   await page.screenshot({ path: path.join(OUT, 'vamp-6-continue.png') });
   const seconds = (Date.now() - startedAt) / 1000;
   await context.close();
+
+  // A labelled still of the same screen, with the set list visible.
+  const labelled = await browser.newPage({ viewport: SIZE });
+  try {
+    await labelled.goto(eventServer.bootstrapUrl);
+    await labelled.locator('[data-testid="connection"][data-connected="true"]').waitFor();
+    publish({ type: 'hudState', beat: 0, state: createHudView() });
+    for (const event of events.slice(0, last + 1)) publish(event);
+    const setId = 'demo-show';
+    eventServer.publishHud({
+      type: 'hudState',
+      beat: events[last].beat,
+      state: {
+        setList: {
+          activeSetId: setId,
+          sets: [{
+            id: setId,
+            name: show.name,
+            songs: show.songs.map(({ id, name, transition }) => ({
+              id, name, follow: transition?.mode ?? 'wait',
+            })),
+          }],
+        },
+      },
+    });
+    eventServer.publishTransportClock({ beat: events[last].beat, discontinuity: 'labelled capture' });
+    await labelled.locator('[data-testid="set-list"]').waitFor({ state: 'visible' });
+    await delay(300);
+    await labelledScreenshot(labelled, {
+      path: path.join(OUT, 'performer-labelled.png'),
+      callouts: PERFORMER_CALLOUTS,
+    });
+  } finally {
+    await labelled.close();
+  }
 
   const webm = (await readdir(OUT)).find((name) => name.endsWith('.webm'));
   const video = path.join(OUT, 'vamp.webm');
