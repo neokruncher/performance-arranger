@@ -159,6 +159,8 @@ export class PerformanceEngine {
     this.overdubWindows = [];
     this.overdub = {
       switchedOn: false, opened: new Set(), closed: new Set(), completed: new Set(), standingDisarmed: false, disarmedStanding: [],
+      // An off Live is holding to the bar line: `{ window, deadline }`.
+      offHeld: null,
     };
     this.onPartComplete = onPartComplete;
     this.onStateChange = onStateChange;
@@ -874,6 +876,70 @@ export class PerformanceEngine {
     }, beats);
   }
 
+  // 2026-10-01 night (the maintainer's rig, 3 runs in 10): Live holds the off to the
+  // bar line while some track records a fresh clip under the switch — an
+  // armed empty track with MIDI arriving, or the selected track Live arms
+  // implicitly (pinned in conformance, `sessionRecordHold`). That refusal is
+  // not a fault to retry every tick: the window closes — its lane disarmed,
+  // which ends its overdub while the clip plays on — the HUD is told once
+  // what held it, and the switch is read until it lets go. Focus and the
+  // standing lanes stay put until then: re-arming under the switch records.
+  async switchOverdubOff(window, beats) {
+    try {
+      await this.setOverdubSwitch(false, window, beats, window.endBeat);
+    } catch (error) {
+      if (error?.code !== 'session_record.readback') throw error;
+      const own = new Set(this.overdubWindows.map((other) => this.overdubLane(other)));
+      const tracks = (Array.isArray(error.details?.recording) ? error.details.recording : [])
+        .filter((track) => !own.has(track));
+      this.overdub.offHeld = { window, deadline: window.endBeat + 2 * this.scheduler.barBeats, rewriteAt: beats + this.scheduler.barBeats };
+      this.eventHud.emit('overdubOffHeld', {
+        actionId: window.actionId, source: window.source, loop: window.loop, tracks,
+      }, beats);
+    }
+  }
+
+  async settleHeldOverdubOff(beats) {
+    const held = this.overdub.offHeld;
+    if (!held) return;
+    if ((await this.adapter.getSessionRecord()) === false) {
+      this.overdub.offHeld = null;
+      this.overdub.switchedOn = false;
+      this.eventHud.emit('overdubSwitch', {
+        enabled: false,
+        actionId: held.window.actionId,
+        source: held.window.source,
+        loop: held.window.loop,
+        targetBeat: held.window.endBeat,
+        held: true,
+      }, beats);
+      this.scheduler.releaseFocus(beats);
+      await this.restoreStandingLanes(beats);
+      return;
+    }
+    // Live applies a held off at the bar line by itself; a refusal it never
+    // applies (a write lost on the way) is written again, once a bar — each
+    // refused write costs the bridge its 250 ms of read-back polls.
+    if (beats + EPSILON_BEATS >= held.rewriteAt) {
+      held.rewriteAt = beats + this.scheduler.barBeats;
+      try {
+        await this.setOverdubSwitch(false, held.window, beats, held.window.endBeat);
+        this.overdub.offHeld = null;
+        this.scheduler.releaseFocus(beats);
+        await this.restoreStandingLanes(beats);
+        return;
+      } catch (error) {
+        if (error?.code !== 'session_record.readback') throw error;
+      }
+    }
+    if (beats + EPSILON_BEATS < held.deadline) return;
+    // Two bars and still on: that is a fault. Said once; the read goes on.
+    held.deadline = Number.POSITIVE_INFINITY;
+    throw new AdapterError('overdub.switch_held', 'Live kept session record on two bars past the overdub', {
+      actionId: held.window.actionId, track: this.overdubLane(held.window),
+    });
+  }
+
   // The standing lanes the open disarmed come back; a lane an earlier stop
   // had already disarmed stays as it was.
   async restoreStandingLanes(beats) {
@@ -904,6 +970,7 @@ export class PerformanceEngine {
   }
 
   async updateOverdubWindows(transport) {
+    if (this.overdub.offHeld) await this.settleHeldOverdubOff(transport.beats);
     if (this.overdubWindows.length === 0) return;
     const beats = transport.beats;
     const lead = OVERDUB_SWITCH_LEAD_BEATS;
@@ -929,12 +996,12 @@ export class PerformanceEngine {
         ...dueTracks,
       ]);
       const stillOpen = this.overdubWindows.some((other) => other !== window && this.isOverdubOpen(other)) || dueToOpen.length > 0;
-      if (!stillOpen && this.overdub.switchedOn) await this.setOverdubSwitch(false, window, beats, window.endBeat);
+      if (!stillOpen && this.overdub.switchedOn && !this.overdub.offHeld) await this.switchOverdubOff(window, beats);
       if (!stillOpen && !this.overdub.switchedOn) this.scheduler.releaseFocus(beats);
       if (!otherLanes.has(lane)) await this.armOverdubLanes([lane], false, beats);
       else keptArmed.add(lane);
       this.overdub.closed.add(window.actionId);
-      if (!stillOpen) await this.restoreStandingLanes(beats);
+      if (!stillOpen && !this.overdub.switchedOn) await this.restoreStandingLanes(beats);
     }
     for (const window of dueToOpen) {
       const lane = this.overdubLane(window);
@@ -950,7 +1017,11 @@ export class PerformanceEngine {
       // goes on, and again at a handover so a lane the close disarms is never
       // the implicitly armed one.
       await this.scheduler.holdFocus(window.source, lane, this.bindings?.sources?.[window.source]?.track);
-      if (!this.overdub.switchedOn) await this.setOverdubSwitch(true, window, beats, targetOf(window));
+      // A held off would apply itself at this very bar line: write the on again.
+      if (!this.overdub.switchedOn || this.overdub.offHeld) {
+        await this.setOverdubSwitch(true, window, beats, targetOf(window));
+        this.overdub.offHeld = null;
+      }
       this.overdub.opened.add(window.actionId);
     }
     for (const window of this.overdubWindows) {

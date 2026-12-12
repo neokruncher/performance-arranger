@@ -35,6 +35,8 @@ export const HUD_EVENT_TYPES = Object.freeze([
   'monitor.performer',
   // Series OD: the session-record switch landing, and an OVERDUB window's end.
   'overdubSwitch',
+  // 2026-10-01 night: Live held the switch's off to the bar line.
+  'overdubOffHeld',
   'overdubComplete',
   'panic',
   'position',
@@ -716,6 +718,20 @@ export function reduceHudEvent(current, event) {
   // cue - the performer's "Up next" must survive - and a warning, not an
   // error: the take can still happen once the track is selected by hand,
   // which is exactly what the text tells them to do.
+  // 2026-10-01 night (the maintainer's rig): Live held the overdub's off to the bar
+  // line because a track was recording a new clip. One amber line naming it,
+  // instead of a red read-back toast on every retry.
+  if (event.type === 'overdubOffHeld') {
+    const tracks = Array.isArray(event.tracks) ? event.tracks.filter(Boolean) : [];
+    return mergeHudView(view, {
+      message: {
+        text: tracks.length
+          ? `Live held session record to the bar line · ${tracks.join(', ')} was recording a new clip`
+          : 'Live held session record to the bar line',
+        tone: 'warning',
+      },
+    });
+  }
   if (event.type === 'focusFailed') {
     const where = [event.source, event.track].filter(Boolean).join(' · ');
     return mergeHudView(view, {

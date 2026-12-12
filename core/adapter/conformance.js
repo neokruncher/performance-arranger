@@ -649,6 +649,40 @@ export async function runConformance(adapter, {
   const stillPlaying = await adapter.getSlot(midi.name, 0);
   assert.equal(stillPlaying.isPlaying, true, 'the overdubbed clip plays on');
   assert.equal(stillPlaying.isRecording, false, 'and no longer reads as overdubbing');
+
+  // 2026-10-01 night (the maintainer's rig, 3 runs in 10: the off refused for a whole
+  // bar, every retry a red toast). An armed EMPTY track with MIDI arriving
+  // records a fresh clip under the switch, and Live holds the off to the bar
+  // line after the request; the refused write names what is recording, and
+  // the off then applies itself at that line. Disarming the overdubbing lane
+  // under the switch ends its overdub while its clip plays on — which is what
+  // lets the engine close a window whose off is held.
+  const toPhase = async (phase) => {
+    const { beats } = await adapter.getTransport();
+    const into = ((beats % barBeats) + barBeats) % barBeats;
+    await advanceBeats(barBeats - into + phase);
+  };
+  const stray = await adapter.createMidiTrack(`${midiTrack}-STRAY`);
+  await adapter.configureTrack(stray.name, { inputRouting: feed.name, inputSubRouting: 'Pre FX', monitorState: 'off' });
+  assert.equal(await adapter.arm(stray.name, true), true);
+  await toPhase(1);
+  assert.equal((await adapter.setSessionRecord(true)).enabled, true);
+  await toPhase(1);
+  assert.deepEqual(await adapter.armTracks([midi.name], false), [{ track: midi.name, armed: false }]);
+  const laneUnderSwitch = await adapter.getSlot(midi.name, 0);
+  assert.equal(laneUnderSwitch.isRecording, false, 'a lane disarmed under the switch stops overdubbing');
+  assert.equal(laneUnderSwitch.isPlaying, true, 'and its clip plays on');
+  const heldOff = await adapter.setSessionRecord(false).then(() => null, (error) => error);
+  assert.equal(heldOff?.code, 'session_record.readback', 'a fresh take holds the off');
+  const heldBy = heldOff.details?.recording ?? [];
+  assert.ok(heldBy.includes(stray.name), `the refused off names the fresh take: ${JSON.stringify(heldBy)}`);
+  assert.ok(!heldBy.includes(midi.name), 'and not the disarmed lane');
+  await toPhase(0.5);
+  assert.equal(await adapter.getSessionRecord(), false, 'the held off applies itself at the bar line');
+  await adapter.stopTrackNow(stray.name);
+  await adapter.deleteTrackByName(stray.name);
+  const sessionRecordHold = { heldBy, laneUnderSwitch: { isRecording: laneUnderSwitch.isRecording, isPlaying: laneUnderSwitch.isPlaying } };
+
   assert.equal(await adapter.arm(midi.name, false), false);
   for (const name of [midi.name, other.name, feed.name]) await adapter.stopTrackNow(name);
   assert.equal((await adapter.deleteClip(midi.name, 0)).hasClip, false);
@@ -904,6 +938,7 @@ export async function runConformance(adapter, {
     transposedVariant,
     variantBuildWhilePlaying,
     sessionRecordOverdub,
+    sessionRecordHold,
     midiChannels: midiOnAllIns.availableInputSubRoutings.length,
   };
   const skips = unlistedSkips(evidence, { allowlist: skipAllowlist });

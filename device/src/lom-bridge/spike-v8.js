@@ -2831,6 +2831,26 @@ function setInputGate(trackName, options) {
   };
 }
 
+// Every track whose playing slot is recording, armed or not (an implicitly
+// armed selected track reads `arm` false). Read only on a refused off.
+function recordingTrackNames() {
+  return trackRecords().filter((record) => {
+    const api = live(trackPath(record.index));
+    try {
+      const playingSlot = numberProperty(api, 'playing_slot_index');
+      if (!(Number.isInteger(playingSlot) && playingSlot >= 0)) return false;
+      const slotApi = live(slotPath(record.index, playingSlot));
+      try {
+        return booleanProperty(slotApi, 'has_clip') && booleanProperty(slotApi, 'is_recording');
+      } finally {
+        release(slotApi);
+      }
+    } finally {
+      release(api);
+    }
+  }).map((record) => record.name);
+}
+
 function setTracksThru(trackNames, enabled) {
   if (!Array.isArray(trackNames) || trackNames.some((name) => typeof name !== 'string' || !name)) {
     throw failure('track.names', 'track names must be a non-empty string array');
@@ -3503,7 +3523,15 @@ const operations = {
       polls += 1;
       readback = booleanProperty(song(), 'session_record');
     }
-    assertReadback(readback, enabled, 'session_record.readback', { polls });
+    // 2026-10-01 night (the maintainer's rig, 3 runs in 10): Live holds an off to the
+    // bar line while some track records a FRESH clip under the switch — an
+    // armed empty track with MIDI arriving, or the selected MIDI track, which
+    // Live arms implicitly while `arm` reads false. A refused off names every
+    // track recording right now, so the engine can say which one held it.
+    assertReadback(readback, enabled, 'session_record.readback', {
+      polls,
+      ...(enabled ? {} : { recording: recordingTrackNames() }),
+    });
     return {
       enabled: readback,
       polls,
