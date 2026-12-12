@@ -8,15 +8,21 @@ export const SET_EDITOR_CALLOUTS = Object.freeze([
   { number: 5, label: 'Song settings', selector: '[data-testid="song-arranger"] .section-header' },
   { number: 6, label: 'Parts', selector: '[data-testid="part-tabs"]' },
   { number: 7, label: 'The Part grid', selector: '[data-testid="action-grid"]' },
-  { number: 8, label: 'Song Lane Assignments', selector: '[data-testid="source-assignments"]' },
+  {
+    number: 8, label: 'Song Lane Assignments',
+    selectors: ['[data-testid="song-scope"] .song-reference-section'],
+  },
   { number: 9, label: 'Inputs', selector: '[data-testid="source-bank"]' },
   { number: 10, label: 'Prerecorded Clips', selector: '[data-testid="asset-bank"]' },
-  { number: 11, label: 'Preflight', selector: '[data-testid="preflight"]' },
+  { number: 11, label: 'Preflight', selector: '[data-testid="preflight"]', badge: 'bottom' },
 ]);
 
 export const PERFORMER_CALLOUTS = Object.freeze([
   { number: 1, label: 'The big panel', selector: '[data-testid="cue"]' },
-  { number: 2, label: 'Next to it', selector: '[data-testid="status"]' },
+  {
+    number: 2, label: 'Next to it',
+    selectors: ['[data-testid="beat-cell"]', '[data-testid="status"]'],
+  },
   { number: 3, label: 'The small buttons along the top', selector: '.header-transport' },
   { number: 4, label: 'The monitor buttons', selector: '[data-testid="monitor-rail"]' },
   { number: 5, label: 'The timeline', selector: '[data-testid="song-layout"]' },

@@ -40,9 +40,21 @@ async function labelledScreenshot(page, { path: file, callouts, fullPage = false
   await page.evaluate(() => window.scrollTo(0, 0));
   const rects = [];
   for (const callout of callouts) {
-    const box = await page.locator(callout.selector).first().boundingBox();
-    if (!box) throw new Error(`callout ${callout.number} (${callout.label}): ${callout.selector} has no box`);
-    rects.push({ ...callout, ...box });
+    const selectors = callout.selectors ?? [callout.selector];
+    const boxes = [];
+    for (const selector of selectors) {
+      const matches = callout.selectors ? await page.locator(selector).all() : [page.locator(selector).first()];
+      for (const match of matches) {
+        const box = await match.boundingBox();
+        if (!box) throw new Error(`callout ${callout.number} (${callout.label}): ${selector} has no box`);
+        boxes.push(box);
+      }
+    }
+    const left = Math.min(...boxes.map(({ x }) => x));
+    const top = Math.min(...boxes.map(({ y }) => y));
+    const right = Math.max(...boxes.map(({ x, width }) => x + width));
+    const bottom = Math.max(...boxes.map(({ y, height }) => y + height));
+    rects.push({ ...callout, x: left, y: top, width: right - left, height: bottom - top });
   }
   await page.evaluate((marks) => {
     const layer = document.createElement('div');
@@ -53,7 +65,7 @@ async function labelledScreenshot(page, { path: file, callouts, fullPage = false
       height: `${document.documentElement.scrollHeight}px`,
       pointerEvents: 'none', zIndex: '2147483647',
     });
-    for (const { number, x, y, width, height } of marks) {
+    for (const { number, x, y, width, height, badge: placement = 'top-left' } of marks) {
       const ring = document.createElement('div');
       Object.assign(ring.style, {
         position: 'absolute', left: `${x + window.scrollX}px`, top: `${y + window.scrollY}px`,
@@ -62,10 +74,18 @@ async function labelledScreenshot(page, { path: file, callouts, fullPage = false
         boxShadow: '0 0 0 2px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 210, 74, 0.45)',
       });
       const badge = document.createElement('div');
+      // A bottom badge keeps a button's neighbour readable when the ring's own
+      // top-left corner is already occupied (badge 11, Preflight · Redo).
+      const left = placement === 'bottom'
+        ? x + window.scrollX + width / 2 - 13
+        : x + window.scrollX - 28;
+      const top = placement === 'bottom'
+        ? y + window.scrollY + height + 2
+        : y + window.scrollY - 13;
       Object.assign(badge.style, {
         position: 'absolute',
-        left: `${Math.max(4, x + window.scrollX - 28)}px`,
-        top: `${Math.max(4, y + window.scrollY - 13)}px`,
+        left: `${Math.max(4, left)}px`,
+        top: `${Math.max(4, top)}px`,
         display: 'grid', placeItems: 'center', width: '26px', height: '26px',
         borderRadius: '50%', background: '#ffd24a', color: '#101318',
         font: '800 15px/1 Inter, ui-sans-serif, system-ui, sans-serif',
