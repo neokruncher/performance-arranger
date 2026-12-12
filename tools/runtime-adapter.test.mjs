@@ -1643,6 +1643,9 @@ test('PF3: bound once - Reset, Restart Song and navigation reuse the Rig; Start 
   assert.equal(creations[1].reuseSetup, bound, 'Reset prepares over the bound Rig');
   let commands = methodsSince(mark);
   assertNoProvisioning(commands, 'Reset');
+  // The HTTP reply and the event socket are separate connections: the reply
+  // can land first (it does on Linux), so wait for the journal to arrive.
+  await waitFor(() => setupPhasesSince(eventMark).some(({ phase }) => phase === 'reuse'));
   const resetPhases = setupPhasesSince(eventMark);
   const reuse = resetPhases.find(({ phase }) => phase === 'reuse');
   assert.ok(reuse, `Reset journals a reuse phase: ${JSON.stringify(resetPhases.map(({ phase }) => phase))}`);
@@ -1676,6 +1679,9 @@ test('PF3: bound once - Reset, Restart Song and navigation reuse the Rig; Start 
   for (const method of ['findTracks', 'inspectTracks', 'inspectTrack']) {
     assert.equal(commands.some((command) => command.method === method), false, `Start makes no ${method} call`);
   }
+  await waitFor(() => ['songPreflight', 'unfoldGroups'].every((wanted) => (
+    setupPhasesSince(eventMark).some(({ phase }) => phase === wanted)
+  )));
   assert.ok(setupPhasesSince(eventMark).some(({ phase, operation }) => phase === 'songPreflight' && operation === 'start'));
   // PFR: a fold made by hand between Reset and Start is undone by Start itself.
   assert.ok(commands.some((command) => command.method === 'unfoldGroupTracks'), 'Start unfolds group tracks');
