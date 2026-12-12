@@ -40,6 +40,6 @@
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "esbuild": "^0.28.2",
-    "ws": "^8.21.3"
+    "ws": "^8.23.1"
   }
 }
