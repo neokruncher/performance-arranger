@@ -294,7 +294,7 @@ test('OD3 fix I1: windows meeting at a bar line hand the switch over without an 
   assert.deepEqual(laneArms.map(({ armed }) => armed), [true, false], JSON.stringify(laneArms));
 });
 
-test('OD3 fix I3: a switch write that fails is retried on the next tick, and the window still closes', async () => {
+test('OD3 fix I3: a switch write that fails is retried, and the window still closes', async () => {
   const { fake, engine } = await prepare({ actions: [rec('bass', 1), overdub('od', 4, 2)] });
   const original = fake.setSessionRecord.bind(fake);
   let failures = 0;
@@ -307,7 +307,9 @@ test('OD3 fix I3: a switch write that fails is retried on the next tick, and the
   assert.equal(failures, 1);
   assert.deepEqual(switches(fake).map(({ enabled }) => enabled), [true, false], 'the off landed on a later tick');
   assert.equal(await fake.getSessionRecord(), false);
-  assert.ok(events(engine, 'error').some(({ code }) => code === 'session_record.readback'), 'the failed write reached the HUD');
+  // 2026-10-01 night: a refused off is a held off — one warning, no red read-back toast.
+  assert.equal(events(engine, 'overdubOffHeld').length, 1, 'the refusal reached the HUD once');
+  assert.deepEqual(events(engine, 'error').filter(({ code }) => code === 'session_record.readback'), []);
 });
 
 test('OD3 fix I2: a Panic whose switch-off is refused still stops the Set and reports it', async () => {
@@ -458,4 +460,41 @@ test('OD3 (rule 1 lifted): a REC inside its lookahead waits while the switch is 
   assert.equal(slot.hasClip, true, 'the Keys take still lands');
   assert.equal(slot.lengthBeats, BAR);
   assert.deepEqual(engine.snapshot().metrics.songs.flatMap(({ errors }) => errors), []);
+});
+
+// 2026-10-01 night (the maintainer's rig, 3 runs in 10): a track armed after the
+// window opened, with MIDI arriving, records a fresh clip and Live holds the
+// off to the next bar line. The engine closes the window anyway — the lane
+// disarmed on time — says once what held it, never raises the read-back as
+// an error, and re-arms the standing lanes only once the switch lets go.
+test('a held off closes the window on time, names the fresh take once, and restores after the switch lets go', async () => {
+  const { fake, engine } = await prepare({
+    actions: [rec('bass', 1), play('bass-play', 3, 2), overdub('od', 5, 2), play('bass-again', 7, 2), rec('keys', 3, 1, 'Keys', 'Keys A'), play('keys-play', 5, 4, 'Keys', 'Keys A')],
+  });
+  await engine.start();
+  const bass = laneOf(engine);
+  const keys = laneOf(engine, 'Keys', 'Keys A');
+  await drive(fake, () => switches(fake).length >= 1);
+  await fake.createMidiTrack('ARR-OD-Feed');
+  await fake.createMidiClip('ARR-OD-Feed', 0, { lengthBeats: BAR, name: 'feed' });
+  await fake.addMidiNotes('ARR-OD-Feed', 0, [{ pitch: 72, startTime: 0.3, duration: 0.2 }]);
+  await fake.fireSlot('ARR-OD-Feed', 0, { quantization: 'beat' });
+  await fake.createMidiTrack('ARR-OD-Stray');
+  await fake.configureTrack('ARR-OD-Stray', { inputRouting: 'ARR-OD-Feed', monitorState: 'off' });
+  await fake.arm('ARR-OD-Stray', true);
+  await drive(fake, () => engine.state === 'Complete');
+
+  const endBeat = songBarBeat(engine, 7);
+  const [, off, ...rest] = switches(fake);
+  assert.deepEqual(rest, []);
+  assert.equal(off.enabled, false);
+  assert.ok(Math.abs(off.beat - (endBeat + BAR)) < EPS, `the off applied at the next bar line: ${off.beat}`);
+  const held = events(engine, 'overdubOffHeld');
+  assert.equal(held.length, 1, 'said once');
+  assert.deepEqual(held[0].tracks, ['ARR-OD-Stray']);
+  assert.deepEqual(events(engine, 'error').filter(({ code }) => /session_record|overdub/u.test(code ?? '')), []);
+  const bassOff = arms(fake, bass.track, endBeat - 1, endBeat + 0.5);
+  assert.deepEqual(bassOff.map(({ armed }) => armed), [false], 'the lane disarms at the window end, not a bar late');
+  const keysBack = arms(fake, keys.track, endBeat - 1, Infinity).filter(({ armed }) => armed);
+  assert.ok(keysBack.length >= 1 && keysBack[0].beat >= off.beat - EPS, 'the standing lane re-arms after the switch lets go');
 });

@@ -119,6 +119,10 @@ test('FakeLive passes the reusable LiveAdapter conformance suite at 118 BPM', as
     },
     variantBuildWhilePlaying: { notes: 40, lengthBeats: 8, laneUndisturbed: true },
     // Series OD: the feed's two notes landed in the overdubbed clip; the disarmed lane kept its one.
+    sessionRecordHold: {
+      heldBy: ['ARR-CONFORMANCE-MIDI-STRAY'],
+      laneUnderSwitch: { isRecording: false, isPlaying: true },
+    },
     sessionRecordOverdub: {
       notesBefore: 1, notesAfter: 3, otherNotes: 1, settleMs: 0, playing: true,
     },

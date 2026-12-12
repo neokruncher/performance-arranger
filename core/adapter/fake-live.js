@@ -223,6 +223,8 @@ export class FakeLive {
     // Series OD: Live's session record, the overdub switch (see
     // setSessionRecord). Off until the engine throws it.
     this.sessionRecord = false;
+    // Set when an off is held to a bar line by a fresh take (sessionRecordAtBar).
+    this.sessionRecordOffAt = null;
     // Each public mutation counts once: a nested call inside another mutation
     // (createResamplingTrack -> createAudioTrack -> createTrack) is one edit.
     this.edits = [];
@@ -936,22 +938,75 @@ export class FakeLive {
       .map(({ name }) => name);
   }
 
+  // 2026-10-01 night, modelled from the spike and the maintainer's rig: under the
+  // switch an armed track with no clip playing and MIDI arriving at its input
+  // starts a FRESH clip at the next bar line, and while one records Live
+  // holds an off to the bar line after the request (the write reads back
+  // unchanged, then applies itself there). Pinned in conformance.
+  sessionRecordAtBar(beat) {
+    if (this.sessionRecordOffAt !== null && beat + EPSILON >= this.sessionRecordOffAt) {
+      this.applySessionRecordOff(beat);
+      return;
+    }
+    if (!this.sessionRecord) return;
+    for (const [name, track] of this.tracks) {
+      if (!track.armed || [...track.slots.values()].some((slot) => slot.isPlaying || slot.isRecording)) continue;
+      const feed = this.tracks.get(track.inputRouting);
+      const feeding = feed && [...feed.slots.values()].some((slot) => slot.hasClip && slot.isPlaying && slot.notes?.length > 0);
+      if (!feeding) continue;
+      let index = 0;
+      while (track.slots.get(index)?.hasClip) index += 1;
+      const slot = this.slot(name, index);
+      Object.assign(slot, { hasClip: true, hasStopButton: false, isRecording: true, isPlaying: false, freshSessionTake: true });
+      this.timeline.push({ beat, kind: 'sessionRecordFreshClip', track: name, slot: index });
+    }
+  }
+
+  applySessionRecordOff(beat) {
+    for (const [name, track] of this.tracks) {
+      for (const slot of track.slots.values()) {
+        if (!slot.freshSessionTake) continue;
+        delete slot.freshSessionTake;
+        slot.isRecording = false;
+        slot.isPlaying = true;
+      }
+      if (!track.armed) continue;
+      const playing = [...track.slots.values()].find((slot) => slot.hasClip && slot.isPlaying);
+      if (!playing) continue;
+      const feed = this.tracks.get(track.inputRouting);
+      const feedClip = feed ? [...feed.slots.values()].find((slot) => slot.hasClip && slot.isPlaying) : null;
+      if (!feedClip || !Array.isArray(feedClip.notes) || feedClip.notes.length === 0) continue;
+      const length = playing.lengthBeats > 0 ? playing.lengthBeats : feedClip.lengthBeats;
+      playing.notes.push(...feedClip.notes.map((note) => ({ ...note, start: length > 0 ? note.start % length : note.start })));
+      this.timeline.push({ beat, kind: 'overdubNotes', track: name, count: feedClip.notes.length });
+    }
+    this.sessionRecord = false;
+    this.sessionRecordOffAt = null;
+    this.timeline.push({ beat, kind: 'sessionRecord', enabled: false });
+  }
+
   async setSessionRecord(enabled) {
     if (typeof enabled !== 'boolean') throw new AdapterError('session_record.enabled', 'session record enabled must be boolean');
     const beat = this.transport.beats;
-    if (this.sessionRecord && !enabled) {
-      for (const [name, track] of this.tracks) {
-        if (!track.armed) continue;
-        const playing = [...track.slots.values()].find((slot) => slot.hasClip && slot.isPlaying);
-        if (!playing) continue;
-        const feed = this.tracks.get(track.inputRouting);
-        const feedClip = feed ? [...feed.slots.values()].find((slot) => slot.hasClip && slot.isPlaying) : null;
-        if (!feedClip || !Array.isArray(feedClip.notes) || feedClip.notes.length === 0) continue;
-        const length = playing.lengthBeats > 0 ? playing.lengthBeats : feedClip.lengthBeats;
-        playing.notes.push(...feedClip.notes.map((note) => ({ ...note, start: length > 0 ? note.start % length : note.start })));
-        this.timeline.push({ beat, kind: 'overdubNotes', track: name, count: feedClip.notes.length });
-      }
+    const fresh = [...this.tracks].filter(([, track]) => [...track.slots.values()].some((slot) => slot.freshSessionTake));
+    if (this.sessionRecord && !enabled && fresh.length > 0) {
+      this.sessionRecordOffAt ??= nextBarBeat(this.transportReadback());
+      throw new AdapterError('session_record.readback', 'Live rejected or clamped a requested value', {
+        polls: 25,
+        expected: false,
+        actual: true,
+        recording: [...this.tracks].filter(([, track]) => [...track.slots.values()].some((slot) => (
+          slot.isRecording || (track.armed && slot.hasClip && slot.isPlaying)
+        ))).map(([name]) => name),
+      });
     }
+    if (this.sessionRecord && !enabled) {
+      this.applySessionRecordOff(beat);
+      return {
+        enabled, polls: 0, settleMs: 0, beatAtWrite: beat, beatAtReadback: beat, recordMode: false,
+      };
+    }
+    if (enabled) this.sessionRecordOffAt = null;
     if (enabled && !this.sessionRecord) {
       for (const [name, track] of this.tracks) {
         if (track.armed && [...track.slots.values()].some((slot) => slot.hasClip && slot.isPlaying)) {
@@ -2031,6 +2086,7 @@ export class FakeLive {
       const next = Math.min(target, nextPending, nextBar);
       this.transport.beats = next;
       this.executePendingAt(next);
+      if (Math.abs(next - nextBar) < EPSILON) this.sessionRecordAtBar(next);
       await this.emitTransport({ barBoundary: Math.abs(next - nextBar) < EPSILON });
     }
     return this.getTransport();
