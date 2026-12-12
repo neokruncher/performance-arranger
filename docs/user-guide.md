@@ -215,9 +215,11 @@ starts with empty loops. That is the point: you are performing them.
 
 ## 6. The Set Editor
 
+![Numbered areas of the Set Editor](media/set-editor-labelled.png)
+
 Open it with **Open Editor** on the device. From top to bottom:
 
-**Header**
+**1 · Header**
 - **Perform** — go to the performer screen.
 - **Undo / Redo.**
 - **Preflight** — check that the plan and your Live Set agree (see below).
@@ -226,7 +228,7 @@ Open it with **Open Editor** on the device. From top to bottom:
 - A status line: whether the plan is valid, and whether the editor is
   connected to Live.
 
-**Chips** — the palette of blocks you drag into a Part:
+**2 · Chips** — the palette of blocks you drag into a Part:
 
 | Chip | What it plans |
 |---|---|
@@ -240,12 +242,12 @@ Open it with **Open Editor** on the device. From top to bottom:
 | **RAMP ↓ / RAMP ↑** | Move a knob or fader smoothly over some bars. |
 | **CLIPS** | One chip per Prerecorded Clip; **Browse** finds more. |
 
-**Setlist** — choose, rename, add or delete a Setlist.
+**3 · Setlist** — choose, rename, add or delete a Setlist.
 
-**Song list** — your Songs in order, each with its tempo and how it hands
+**4 · Song list** — your Songs in order, each with its tempo and how it hands
 over to the next one. Drag the handle to reorder. **+** adds a Song.
 
-**Song settings** (for the selected Song)
+**5 · Song settings** (for the selected Song)
 - **Capture click** — when the metronome sounds: *Lead-in only*, *Lead-in +
   first record* (the default), *Lead-in + all records*, *Always*, or *Off*.
 - **Transition** — what happens at the end: *Wait for Continue*,
@@ -254,12 +256,12 @@ over to the next one. Drag the handle to reorder. **+** adds a Song.
   Push's pad layout.
 - **BPM.**
 
-**Parts** — one tab per Part, plus **Full Song**, a read-only view of the
+**6 · Parts** — one tab per Part, plus **Full Song**, a read-only view of the
 whole Song with repeats laid out. **+** adds a Part. For each Part you set
 **Bars**, **Repeats**, an optional **Key** of its own, and **Hold at end**
 (the Song waits there until you continue).
 
-**The Part grid** — bars across the top, one lane per Source, then *Master*,
+**7 · The Part grid** — bars across the top, one lane per Source, then *Master*,
 *Performer cues*, *Capture click* and one lane per Clip Lane in use. Drag a
 chip onto a lane. Drag a block to move it, drag its edge to change its
 length, click it to see its settings in the inspector below the grid.
@@ -267,15 +269,15 @@ length, click it to see its settings in the inspector below the grid.
 Handy keys: arrow keys move between blocks, **Delete** removes one,
 **⌘D** duplicates, **⌥-drag** copies.
 
-**Song Lane Assignments** — which Sources this Song uses, and which
+**8 · Song Lane Assignments** — which Sources this Song uses, and which
 **Input** each one plays through. **Song Clips** lists the prerecorded clips this
 Song uses.
 
-**Inputs** and **Prerecorded Clips** — the inputs of your rig, one line each
+**9 · Inputs** and **10 · Prerecorded Clips** — the inputs of your rig, one line each
 (section 8), and what is on the Clip Lanes (section 9). These belong to the whole Live Set, not to
 one Song.
 
-### Preflight
+### 11 · Preflight
 
 Preflight compares your plan with the Live Set and tells you, in plain
 words, what would go wrong: a Source with no input chosen, a missing clip, a
@@ -365,10 +367,12 @@ prepared clips.
 
 ## 10. Performing: the performer screen
 
+![Numbered areas of the performer screen](media/performer-labelled.png)
+
 Open it with **Perform** in the editor. Make it full screen and put it where
 you can see it while you play.
 
-**The big panel** is the one thing you need to hit. What it says is what it
+**1 · The big panel** is the one thing you need to hit. What it says is what it
 does:
 
 | It says | What a press does |
@@ -379,13 +383,13 @@ does:
 | **RESTART SONG** | Tap: clear this Song's takes and get ready to start it again. |
 | **RESTART SET** | Press and hold: clear everything and go back to Song 1. |
 
-**Next to it**
+**2 · Next to it**
 - The bar counter (for example `6/8`: bar 6 of an 8-bar Part), tempo and
   time signature.
 - The cue: what is happening **now** (RECORDING GUITAR, in red) and what is
   **next**.
 
-**The small buttons along the top**
+**3 · The small buttons along the top**
 
 | Button | What it does |
 |---|---|
@@ -396,15 +400,15 @@ does:
 | ✋ **Hold Section** | Stay in the current Part instead of moving on; CONTINUE releases it. |
 | **Edit Set** | Back to the editor. |
 
-**The monitor buttons** (under MIDI and AUDIO at the right, plus ALL ON)
+**4 · The monitor buttons** (under MIDI and AUDIO at the right, plus ALL ON)
 switch your live inputs on and off by hand. One MIDI Source at a time is live, so your keyboard or
 Push plays one instrument; any number of audio Sources can be on.
 
-**The timeline** below shows the whole Song: Parts, the click, a lane for
+**5 · The timeline** below shows the whole Song: Parts, the click, a lane for
 each Source and each Prerecorded Clip. Red is recording, green is playing, blue is a
 prepared clip.
 
-**The set list** shows your Songs. Tap one to jump to it when stopped.
+**6 · The set list** shows your Songs. Tap one to jump to it when stopped.
 
 ### When something goes wrong on stage
 

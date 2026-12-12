@@ -38,8 +38,8 @@
     "release:refresh": "node harness/live/release-refresh.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.65.2",
     "esbuild": "^0.28.2",
-    "ws": "^8.21.3"
+    "ws": "^8.23.1"
   }
 }
