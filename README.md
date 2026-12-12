@@ -30,6 +30,11 @@ records, and shows what is next.
 
 [Watch the whole Song as a video](docs/media/vamp.mp4) (49 seconds, no sound).
 
+**Hear it:** [a real take, with sound](docs/media/two-five-demo.mp4) (99
+seconds). Drums, rhythm guitar and bass are recorded live, one at a time,
+then play back under two verses of lead guitar; a prerecorded drum loop joins
+for the second verse.
+
 ## Get it
 
 1. Download the latest zip from
