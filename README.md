@@ -3,6 +3,10 @@
 **Planned live looping for Ableton Live.** A Max for Live device that presses
 record and play for you, on the bar, while a big screen counts you in.
 
+**Watch and hear it:** a real take (99 seconds). Drums, rhythm guitar and bass are recorded live, one at a time, then play back under two verses of lead guitar; a prerecorded drum loop joins for the second verse.
+
+https://github.com/user-attachments/assets/90cec593-8cc8-48f8-b69e-169dc200d977
+
 ![The performer screen playing a two-chord vamp](docs/media/vamp.gif)
 
 You plan a Song beforehand: when each loop is recorded, when it plays, when
@@ -29,10 +33,6 @@ records, and shows what is next.
 | ![The performer screen recording a bass loop](docs/media/vamp-3-recording-bass.png) | ![The performer screen during a guitar solo](docs/media/vamp-5-guitar-solo.png) |
 
 [Watch the whole Song as a video](docs/media/vamp.mp4) (49 seconds, no sound).
-
-**Hear it:** a real take, with sound (99 seconds). Drums, rhythm guitar and bass are recorded live, one at a time, then play back under two verses of lead guitar; a prerecorded drum loop joins for the second verse.
-
-https://github.com/user-attachments/assets/90cec593-8cc8-48f8-b69e-169dc200d977
 
 ## Get it
 
